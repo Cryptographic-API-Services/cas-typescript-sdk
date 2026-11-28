@@ -1,4 +1,6 @@
-use cas_lib::password_hashers::bcrypt::{BCRYPT_MAX_PASSWORD_BYTES, CASBCrypt};
+use cas_lib::password_hashers::bcrypt::CASBCrypt;
+#[cfg(test)]
+use cas_lib::password_hashers::bcrypt::BCRYPT_MAX_PASSWORD_BYTES;
 use napi_derive::napi;
 
 #[napi]
