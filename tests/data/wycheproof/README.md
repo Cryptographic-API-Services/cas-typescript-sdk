@@ -32,7 +32,12 @@ Wycheproof is licensed under the Apache License 2.0; see
 | `eddsa_test.json` (pinned, legacy `testvectors/`: private keys for `ed25519_test.json`'s public keys) | `tests/wycheproof-ed25519.spec.ts` |
 | `x25519_test.json` | `tests/wycheproof-x25519.spec.ts` |
 | `hmac_sha256_test.json` | `tests/wycheproof-hmac.spec.ts` |
+| `hmac_sha384_test.json` | `tests/wycheproof-hmac.spec.ts` |
 | `hmac_sha512_test.json` | `tests/wycheproof-hmac.spec.ts` |
+| `hmac_sha3_256_test.json` | `tests/wycheproof-hmac.spec.ts` |
+| `hmac_sha3_384_test.json` | `tests/wycheproof-hmac.spec.ts` |
+| `hmac_sha3_512_test.json` | `tests/wycheproof-hmac.spec.ts` |
+| `aes_cmac_test.json` (AES-192 groups skipped: no AES-192 CMAC) | `tests/wycheproof-aes-cmac.spec.ts` |
 | `chacha20_poly1305_test.json` | `tests/wycheproof-chacha20-poly1305.spec.ts` |
 | `aes_gcm_siv_test.json` | `tests/wycheproof-aes-gcm-siv.spec.ts` |
 | `mlkem_1024_semi_expanded_decaps_test.json` | `tests/wycheproof-ml-kem.spec.ts` |

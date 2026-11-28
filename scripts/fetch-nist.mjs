@@ -47,6 +47,17 @@ const ARCHIVES = [
     sha256: "418c3837d38f249d6668146bd0090db24dd3c02d2e6797e3de33860a387ae4bd",
     members: ["HMAC.rsp"],
   },
+  {
+    name: "cmac",
+    url: "https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Algorithm-Validation-Program/documents/mac/cmactestvectors.zip",
+    sha256: "bdda4edade394c9a2ae74d9cd0921caa120c911a5e735e37abf39d0d5f062be1",
+    members: [
+      "CMACGenAES128.rsp",
+      "CMACGenAES256.rsp",
+      "CMACVerAES128.rsp",
+      "CMACVerAES256.rsp",
+    ],
+  },
 ];
 
 const force = process.argv.includes("--force");

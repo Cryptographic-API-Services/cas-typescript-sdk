@@ -21,6 +21,7 @@ const VECTOR_DIR = "testvectors_v1";
 const MAX_REDIRECTS = 5;
 
 const FILES = [
+  "aes_cmac_test.json",
   "aes_gcm_test.json",
   "aes_gcm_siv_test.json",
   "aes_kwp_test.json",
@@ -30,6 +31,10 @@ const FILES = [
   "hkdf_sha256_test.json",
   "hkdf_sha512_test.json",
   "hmac_sha256_test.json",
+  "hmac_sha384_test.json",
+  "hmac_sha3_256_test.json",
+  "hmac_sha3_384_test.json",
+  "hmac_sha3_512_test.json",
   "hmac_sha512_test.json",
   "mldsa_65_sign_seed_test.json",
   "mldsa_65_verify_test.json",

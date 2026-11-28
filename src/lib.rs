@@ -186,6 +186,7 @@ mod sponges {
 
 mod message {
     pub mod hmac;
+    pub mod cmac;
 }
 
 mod kdf {
