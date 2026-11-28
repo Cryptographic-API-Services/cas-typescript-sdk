@@ -4,16 +4,17 @@ import { expect, test } from "@playwright/test";
 import { HmacWrapper } from "../src-ts/message/hmac";
 import { bytesToHex, hexToBytes, parseCavp } from "./helpers/cavp";
 
-// CAVP HMAC.rsp. [L=32] is HMAC-SHA-256 (225 vectors) and [L=64] is HMAC-SHA-512
-// (375). Mac is the first Tlen bytes of the full tag. #183.
+// CAVP HMAC.rsp. [L=32] is HMAC-SHA-256 (225 vectors), [L=48] is HMAC-SHA-384
+// (300) and [L=64] is HMAC-SHA-512 (375). CAVP has no HMAC-SHA3 file. Mac is the first Tlen bytes of the full tag. #183.
 test.describe("NIST CAVP HMAC", () => {
   const records = parseCavp(fs.readFileSync(path.join(__dirname, "data", "nist", "HMAC.rsp"), "utf8"));
 
-  test("HMAC-SHA-256 and HMAC-SHA-512 match the truncated tag, and a short tag does not verify", () => {
+  test("HMAC-SHA-256, HMAC-SHA-384 and HMAC-SHA-512 match the truncated tag, and a short tag does not verify", () => {
     const hmac = new HmacWrapper();
     const cases = [
-      { L: "32", total: 225, full: 75, sign: hmac.hmacSignBytes.bind(hmac), verify: hmac.hmacVerifyBytes.bind(hmac) },
-      { L: "64", total: 375, full: 75, sign: hmac.hmacSha512SignBytes.bind(hmac), verify: hmac.hmacSha512VerifyBytes.bind(hmac) },
+      { L: "32", total: 225, full: 75, sign: hmac.hmacSha2256SignBytes.bind(hmac), verify: hmac.hmacSha2256VerifyBytes.bind(hmac) },
+      { L: "48", total: 300, full: 75, sign: hmac.hmacSha2384SignBytes.bind(hmac), verify: hmac.hmacSha2384VerifyBytes.bind(hmac) },
+      { L: "64", total: 375, full: 75, sign: hmac.hmacSha2512SignBytes.bind(hmac), verify: hmac.hmacSha2512VerifyBytes.bind(hmac) },
     ] as const;
 
     for (const mac of cases) {

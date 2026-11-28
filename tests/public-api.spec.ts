@@ -37,6 +37,30 @@ test.describe("Public API exports", () => {
     expect(typeof sdk.AesKeyWrapWrapper).toBe("function");
   });
 
+  test("cas-lib 0.7.3 CMAC wrapper and HMAC-SHA2 / SHA3 methods are exported", () => {
+    const cmac = new sdk.CmacWrapper();
+    for (const method of ["cmacAes128SignBytes", "cmacAes128VerifyBytes", "cmacAes256SignBytes", "cmacAes256VerifyBytes"] as const) {
+      expect(typeof cmac[method]).toBe("function");
+    }
+    const hmac = new sdk.HmacWrapper();
+    for (const method of [
+      "hmacSha2256SignBytes",
+      "hmacSha2256VerifyBytes",
+      "hmacSha2384SignBytes",
+      "hmacSha2384VerifyBytes",
+      "hmacSha2512SignBytes",
+      "hmacSha2512VerifyBytes",
+      "hmacSha3256SignBytes",
+      "hmacSha3256VerifyBytes",
+      "hmacSha3384SignBytes",
+      "hmacSha3384VerifyBytes",
+      "hmacSha3512SignBytes",
+      "hmacSha3512VerifyBytes",
+    ] as const) {
+      expect(typeof hmac[method]).toBe("function");
+    }
+  });
+
   test("HKDF wrapper is exported", () => {
     expect(typeof sdk.HkdfWrapper).toBe("function");
     const hkdf = new sdk.HkdfWrapper();

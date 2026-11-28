@@ -24,6 +24,7 @@ import {
   PasswordHasherType,
   X25519Wrapper,
   HmacWrapper,
+  CmacWrapper,
   HkdfWrapper,
   AsconWrapper,
   HpkeWrapper,
@@ -386,21 +387,67 @@ const sivKey128 = siv.aes128KeyFromX25519SharedSecret(aliceShared, alice.publicK
 ## Message Authentication
 
 ### HMAC
+Method names carry the hash family and size: `hmacSha2256*` is HMAC-SHA2-256 and `hmacSha3256*` is HMAC-SHA3-256.
 ```typescript
 const hmac = new HmacWrapper();
 const key = toBytes("my-shared-hmac-key");
 const message = toBytes("This is my message to authenticate");
 
-// HMAC-SHA256
-const tag = hmac.hmacSignBytes(key, message);
-const isValid: boolean = hmac.hmacVerifyBytes(key, message, tag);
+// HMAC-SHA2-256 (32-byte tag)
+const tag = hmac.hmacSha2256SignBytes(key, message);
+const isValid: boolean = hmac.hmacSha2256VerifyBytes(key, message, tag);
 
 // An empty (or null) message is valid and authenticates the empty message
-const emptyTag = hmac.hmacSignBytes(key, null);
+const emptyTag = hmac.hmacSha2256SignBytes(key, null);
 
-// HMAC-SHA512
-const tag512 = hmac.hmacSha512SignBytes(key, message);
-const isValid512: boolean = hmac.hmacSha512VerifyBytes(key, message, tag512);
+// HMAC-SHA2-512 (64-byte tag)
+const tag512 = hmac.hmacSha2512SignBytes(key, message);
+const isValid512: boolean = hmac.hmacSha2512VerifyBytes(key, message, tag512);
+
+// HMAC-SHA2-384 (48-byte tag)
+const tag384 = hmac.hmacSha2384SignBytes(key, message);
+const isValid384: boolean = hmac.hmacSha2384VerifyBytes(key, message, tag384);
+
+// HMAC-SHA3-256, HMAC-SHA3-384 and HMAC-SHA3-512 (32-, 48- and 64-byte tags)
+const tag3_256 = hmac.hmacSha3256SignBytes(key, message);
+const isValid3_256: boolean = hmac.hmacSha3256VerifyBytes(key, message, tag3_256);
+const tag3_384 = hmac.hmacSha3384SignBytes(key, message);
+const isValid3_384: boolean = hmac.hmacSha3384VerifyBytes(key, message, tag3_384);
+const tag3_512 = hmac.hmacSha3512SignBytes(key, message);
+const isValid3_512: boolean = hmac.hmacSha3512VerifyBytes(key, message, tag3_512);
+
+// Deprecated: the 2.x names without the hash family still work and forward to
+// hmacSha2256SignBytes / hmacSha2256VerifyBytes / hmacSha2512SignBytes / hmacSha2512VerifyBytes.
+const legacyTag = hmac.hmacSignBytes(key, message);
+hmac.hmacVerifyBytes(key, message, legacyTag);
+const legacyTag512 = hmac.hmacSha512SignBytes(key, message);
+hmac.hmacSha512VerifyBytes(key, message, legacyTag512);
+```
+
+### CMAC
+AES-CMAC (NIST SP 800-38B, RFC 4493) authenticates a message with an AES key: 16 bytes for AES-128, 32 for AES-256. The tag is always 16 bytes, and a truncated tag never verifies. A key of the wrong length throws `CAS_INVALID_KEY`.
+```typescript
+const cmac = new CmacWrapper();
+const aesKey128 = new AESWrapper().aes128Key();
+const aesKey256 = new AESWrapper().aes256Key();
+const cmacMessage = toBytes("This is my message to authenticate");
+
+// AES-128-CMAC
+const cmacTag128 = cmac.cmacAes128SignBytes(aesKey128, cmacMessage);
+const cmacValid128: boolean = cmac.cmacAes128VerifyBytes(aesKey128, cmacMessage, cmacTag128);
+
+// AES-256-CMAC
+const cmacTag256 = cmac.cmacAes256SignBytes(aesKey256, cmacMessage);
+const cmacValid256: boolean = cmac.cmacAes256VerifyBytes(aesKey256, cmacMessage, cmacTag256);
+
+// A key of the wrong length throws an Error with a stable code
+try {
+  cmac.cmacAes128SignBytes(aesKey256, cmacMessage);
+} catch (err) {
+  if (isCasError(err, CasErrorCode.InvalidKey)) {
+    // handle the bad key
+  }
+}
 ```
 
 ## Key Derivation

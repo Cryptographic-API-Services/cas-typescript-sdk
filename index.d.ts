@@ -207,6 +207,14 @@ export declare function chacha20Poly1305Open(key: Array<number>, sealed: Array<n
 
 export declare function chacha20Poly1305Seal(key: Array<number>, plaintext: Array<number>, aad?: Array<number> | undefined | null): Array<number>
 
+export declare function cmacAes128Sign(key: Array<number>, message: Array<number>): Array<number>
+
+export declare function cmacAes128Verify(key: Array<number>, message: Array<number>, signature: Array<number>): boolean
+
+export declare function cmacAes256Sign(key: Array<number>, message: Array<number>): Array<number>
+
+export declare function cmacAes256Verify(key: Array<number>, message: Array<number>, signature: Array<number>): boolean
+
 export declare function generateEd25519Keys(): CASED25519KeyPairResult
 
 export declare function generateInfoStr(): Array<number>
@@ -225,13 +233,29 @@ export declare function hkdfSha512Expand(prk: Array<number>, info: Array<number>
 
 export declare function hkdfSha512Extract(salt: Array<number>, ikm: Array<number>): Array<number>
 
-export declare function hmacSha512Sign(key: Array<number>, message: Array<number>): Array<number>
+export declare function hmacSha2256Sign(key: Array<number>, message: Array<number>): Array<number>
 
-export declare function hmacSha512Verify(key: Array<number>, message: Array<number>, signature: Array<number>): boolean
+export declare function hmacSha2256Verify(key: Array<number>, message: Array<number>, signature: Array<number>): boolean
 
-export declare function hmacSign(key: Array<number>, message: Array<number>): Array<number>
+export declare function hmacSha2384Sign(key: Array<number>, message: Array<number>): Array<number>
 
-export declare function hmacVerify(key: Array<number>, message: Array<number>, signature: Array<number>): boolean
+export declare function hmacSha2384Verify(key: Array<number>, message: Array<number>, signature: Array<number>): boolean
+
+export declare function hmacSha2512Sign(key: Array<number>, message: Array<number>): Array<number>
+
+export declare function hmacSha2512Verify(key: Array<number>, message: Array<number>, signature: Array<number>): boolean
+
+export declare function hmacSha3256Sign(key: Array<number>, message: Array<number>): Array<number>
+
+export declare function hmacSha3256Verify(key: Array<number>, message: Array<number>, signature: Array<number>): boolean
+
+export declare function hmacSha3384Sign(key: Array<number>, message: Array<number>): Array<number>
+
+export declare function hmacSha3384Verify(key: Array<number>, message: Array<number>, signature: Array<number>): boolean
+
+export declare function hmacSha3512Sign(key: Array<number>, message: Array<number>): Array<number>
+
+export declare function hmacSha3512Verify(key: Array<number>, message: Array<number>, signature: Array<number>): boolean
 
 export declare function hpkeDecrypt(ciphertext: Array<number>, privateKey: Array<number>, encappedKey: Array<number>, tag: Array<number>, infoStr: Array<number>, aad: Array<number>): Array<number>
 

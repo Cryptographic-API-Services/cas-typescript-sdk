@@ -1,3 +1,4 @@
+import { CmacWrapper } from "./cmac";
 import { HmacWrapper } from "./hmac";
 
-export { HmacWrapper };
+export { CmacWrapper, HmacWrapper };
