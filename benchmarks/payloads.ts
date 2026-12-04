@@ -19,9 +19,9 @@ function seededRandom(seed: number): () => number {
 }
 
 /** Pseudo-random, incompressible bytes. */
-export function randomBytes(length: number, seed = 42): number[] {
+export function randomBytes(length: number, seed = 42): Buffer {
   const next = seededRandom(seed);
-  const bytes = new Array<number>(length);
+  const bytes = Buffer.alloc(length);
   for (let i = 0; i < length; i++) {
     bytes[i] = Math.floor(next() * 256);
   }
@@ -29,14 +29,14 @@ export function randomBytes(length: number, seed = 42): number[] {
 }
 
 /** Text-like bytes that compress roughly like a log or JSON file. */
-export function compressible(length: number, seed = 42): number[] {
+export function compressible(length: number, seed = 42): Buffer {
   const words = ["alpha", "bravo", "charlie", "delta", "echo", "foxtrot", "golf", "hotel", '{"id":', '"name":', "},"];
   const next = seededRandom(seed);
   let text = "";
   while (text.length < length) {
     text += `${words[Math.floor(next() * words.length)]} ${Math.floor(next() * 1000)}\n`;
   }
-  return Array.from(Buffer.from(text.slice(0, length), "utf8"));
+  return Buffer.from(text.slice(0, length), "utf8");
 }
 
 /** Human-readable byte size for parameter labels, e.g. 1 KiB, 1 MiB. */

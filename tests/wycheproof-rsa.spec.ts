@@ -4,7 +4,7 @@ import { verifyRsa, verifyRsaPss } from "../index";
 import { RSAWrapper } from "../src-ts/asymmetric/RSAWrapper";
 import { hexToBytes, loadWycheproof, RsaSignatureTestGroup } from "./helpers/wycheproof";
 
-type Verify = (publicKey: string, message: number[], signature: number[]) => boolean;
+type Verify = (publicKey: string, message: Uint8Array, signature: Uint8Array) => boolean;
 
 // Malformed signatures (e.g. wrong length) may throw instead of returning
 // false — both count as a rejection.

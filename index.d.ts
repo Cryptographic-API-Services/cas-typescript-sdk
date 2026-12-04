@@ -9,111 +9,111 @@
  */
 export declare const __napiBindingTarget: 'native' | 'wasm32-wasi' | 'wasm32-wasip1'
 
-export declare function aes128Decrypt(aesKey: Array<number>, nonce: Array<number>, ciphertext: Array<number>): Array<number>
+export declare function aes128Decrypt(aesKey: Uint8Array, nonce: Uint8Array, ciphertext: Uint8Array): Buffer
 
-export declare function aes128DecryptWithAad(aesKey: Array<number>, nonce: Array<number>, ciphertext: Array<number>, aad: Array<number>): Array<number>
+export declare function aes128DecryptWithAad(aesKey: Uint8Array, nonce: Uint8Array, ciphertext: Uint8Array, aad: Uint8Array): Buffer
 
-export declare function aes128Encrypt(aesKey: Array<number>, nonce: Array<number>, plaintext: Array<number>): Array<number>
+export declare function aes128Encrypt(aesKey: Uint8Array, nonce: Uint8Array, plaintext: Uint8Array): Buffer
 
-export declare function aes128EncryptWithAad(aesKey: Array<number>, nonce: Array<number>, plaintext: Array<number>, aad: Array<number>): Array<number>
+export declare function aes128EncryptWithAad(aesKey: Uint8Array, nonce: Uint8Array, plaintext: Uint8Array, aad: Uint8Array): Buffer
 
-export declare function aes128GcmSivDecrypt(aesKey: Array<number>, nonce: Array<number>, ciphertext: Array<number>): Array<number>
+export declare function aes128GcmSivDecrypt(aesKey: Uint8Array, nonce: Uint8Array, ciphertext: Uint8Array): Buffer
 
-export declare function aes128GcmSivDecryptWithAad(aesKey: Array<number>, nonce: Array<number>, ciphertext: Array<number>, aad: Array<number>): Array<number>
+export declare function aes128GcmSivDecryptWithAad(aesKey: Uint8Array, nonce: Uint8Array, ciphertext: Uint8Array, aad: Uint8Array): Buffer
 
-export declare function aes128GcmSivEncrypt(aesKey: Array<number>, nonce: Array<number>, plaintext: Array<number>): Array<number>
+export declare function aes128GcmSivEncrypt(aesKey: Uint8Array, nonce: Uint8Array, plaintext: Uint8Array): Buffer
 
-export declare function aes128GcmSivEncryptWithAad(aesKey: Array<number>, nonce: Array<number>, plaintext: Array<number>, aad: Array<number>): Array<number>
+export declare function aes128GcmSivEncryptWithAad(aesKey: Uint8Array, nonce: Uint8Array, plaintext: Uint8Array, aad: Uint8Array): Buffer
 
-export declare function aes128GcmSivKey(): Array<number>
+export declare function aes128GcmSivKey(): Buffer
 
-export declare function aes128GcmSivKeyFromVec(keySlice: Array<number>): Array<number>
+export declare function aes128GcmSivKeyFromVec(keySlice: Uint8Array): Buffer
 
-export declare function aes128GcmSivKeyFromX25519SharedSecret(sharedSecret: Array<number>, publicKeyA: Array<number>, publicKeyB: Array<number>): Array<number>
+export declare function aes128GcmSivKeyFromX25519SharedSecret(sharedSecret: Uint8Array, publicKeyA: Uint8Array, publicKeyB: Uint8Array): Buffer
 
-export declare function aes128GcmSivOpen(aesKey: Array<number>, sealed: Array<number>, aad?: Array<number> | undefined | null): Array<number>
+export declare function aes128GcmSivOpen(aesKey: Uint8Array, sealed: Uint8Array, aad?: Uint8Array | undefined | null): Buffer
 
-export declare function aes128GcmSivSeal(aesKey: Array<number>, plaintext: Array<number>, aad?: Array<number> | undefined | null): Array<number>
+export declare function aes128GcmSivSeal(aesKey: Uint8Array, plaintext: Uint8Array, aad?: Uint8Array | undefined | null): Buffer
 
-export declare function aes128Key(): Array<number>
+export declare function aes128Key(): Buffer
 
-export declare function aes128KeyFromVec(keySlice: Array<number>): Array<number>
+export declare function aes128KeyFromVec(keySlice: Uint8Array): Buffer
 
-export declare function aes128KeyFromX25519SharedSecret(sharedSecret: Array<number>, publicKeyA: Array<number>, publicKeyB: Array<number>): Array<number>
+export declare function aes128KeyFromX25519SharedSecret(sharedSecret: Uint8Array, publicKeyA: Uint8Array, publicKeyB: Uint8Array): Buffer
 
-export declare function aes128KwGenerateKek(): Array<number>
+export declare function aes128KwGenerateKek(): Buffer
 
-export declare function aes128KwUnwrapKey(kek: Array<number>, wrappedKey: Array<number>): Array<number>
+export declare function aes128KwUnwrapKey(kek: Uint8Array, wrappedKey: Uint8Array): Buffer
 
-export declare function aes128KwUnwrapKeyWithPadding(kek: Array<number>, wrappedKey: Array<number>): Array<number>
+export declare function aes128KwUnwrapKeyWithPadding(kek: Uint8Array, wrappedKey: Uint8Array): Buffer
 
-export declare function aes128KwWrapKey(kek: Array<number>, keyToWrap: Array<number>): Array<number>
+export declare function aes128KwWrapKey(kek: Uint8Array, keyToWrap: Uint8Array): Buffer
 
-export declare function aes128KwWrapKeyWithPadding(kek: Array<number>, keyToWrap: Array<number>): Array<number>
+export declare function aes128KwWrapKeyWithPadding(kek: Uint8Array, keyToWrap: Uint8Array): Buffer
 
-export declare function aes128Open(aesKey: Array<number>, sealed: Array<number>, aad?: Array<number> | undefined | null): Array<number>
+export declare function aes128Open(aesKey: Uint8Array, sealed: Uint8Array, aad?: Uint8Array | undefined | null): Buffer
 
-export declare function aes128Seal(aesKey: Array<number>, plaintext: Array<number>, aad?: Array<number> | undefined | null): Array<number>
+export declare function aes128Seal(aesKey: Uint8Array, plaintext: Uint8Array, aad?: Uint8Array | undefined | null): Buffer
 
-export declare function aes256Decrypt(aesKey: Array<number>, nonce: Array<number>, ciphertext: Array<number>): Array<number>
+export declare function aes256Decrypt(aesKey: Uint8Array, nonce: Uint8Array, ciphertext: Uint8Array): Buffer
 
-export declare function aes256DecryptWithAad(aesKey: Array<number>, nonce: Array<number>, ciphertext: Array<number>, aad: Array<number>): Array<number>
+export declare function aes256DecryptWithAad(aesKey: Uint8Array, nonce: Uint8Array, ciphertext: Uint8Array, aad: Uint8Array): Buffer
 
-export declare function aes256Encrypt(aesKey: Array<number>, nonce: Array<number>, plaintext: Array<number>): Array<number>
+export declare function aes256Encrypt(aesKey: Uint8Array, nonce: Uint8Array, plaintext: Uint8Array): Buffer
 
-export declare function aes256EncryptWithAad(aesKey: Array<number>, nonce: Array<number>, plaintext: Array<number>, aad: Array<number>): Array<number>
+export declare function aes256EncryptWithAad(aesKey: Uint8Array, nonce: Uint8Array, plaintext: Uint8Array, aad: Uint8Array): Buffer
 
-export declare function aes256GcmSivDecrypt(aesKey: Array<number>, nonce: Array<number>, ciphertext: Array<number>): Array<number>
+export declare function aes256GcmSivDecrypt(aesKey: Uint8Array, nonce: Uint8Array, ciphertext: Uint8Array): Buffer
 
-export declare function aes256GcmSivDecryptWithAad(aesKey: Array<number>, nonce: Array<number>, ciphertext: Array<number>, aad: Array<number>): Array<number>
+export declare function aes256GcmSivDecryptWithAad(aesKey: Uint8Array, nonce: Uint8Array, ciphertext: Uint8Array, aad: Uint8Array): Buffer
 
-export declare function aes256GcmSivEncrypt(aesKey: Array<number>, nonce: Array<number>, plaintext: Array<number>): Array<number>
+export declare function aes256GcmSivEncrypt(aesKey: Uint8Array, nonce: Uint8Array, plaintext: Uint8Array): Buffer
 
-export declare function aes256GcmSivEncryptWithAad(aesKey: Array<number>, nonce: Array<number>, plaintext: Array<number>, aad: Array<number>): Array<number>
+export declare function aes256GcmSivEncryptWithAad(aesKey: Uint8Array, nonce: Uint8Array, plaintext: Uint8Array, aad: Uint8Array): Buffer
 
-export declare function aes256GcmSivKey(): Array<number>
+export declare function aes256GcmSivKey(): Buffer
 
-export declare function aes256GcmSivKeyFromVec(keySlice: Array<number>): Array<number>
+export declare function aes256GcmSivKeyFromVec(keySlice: Uint8Array): Buffer
 
-export declare function aes256GcmSivKeyFromX25519SharedSecret(sharedSecret: Array<number>, publicKeyA: Array<number>, publicKeyB: Array<number>): Array<number>
+export declare function aes256GcmSivKeyFromX25519SharedSecret(sharedSecret: Uint8Array, publicKeyA: Uint8Array, publicKeyB: Uint8Array): Buffer
 
-export declare function aes256GcmSivOpen(aesKey: Array<number>, sealed: Array<number>, aad?: Array<number> | undefined | null): Array<number>
+export declare function aes256GcmSivOpen(aesKey: Uint8Array, sealed: Uint8Array, aad?: Uint8Array | undefined | null): Buffer
 
-export declare function aes256GcmSivSeal(aesKey: Array<number>, plaintext: Array<number>, aad?: Array<number> | undefined | null): Array<number>
+export declare function aes256GcmSivSeal(aesKey: Uint8Array, plaintext: Uint8Array, aad?: Uint8Array | undefined | null): Buffer
 
-export declare function aes256Key(): Array<number>
+export declare function aes256Key(): Buffer
 
-export declare function aes256KeyFromVec(keySlice: Array<number>): Array<number>
+export declare function aes256KeyFromVec(keySlice: Uint8Array): Buffer
 
-export declare function aes256KeyFromX25519SharedSecret(sharedSecret: Array<number>, publicKeyA: Array<number>, publicKeyB: Array<number>): Array<number>
+export declare function aes256KeyFromX25519SharedSecret(sharedSecret: Uint8Array, publicKeyA: Uint8Array, publicKeyB: Uint8Array): Buffer
 
-export declare function aes256KwGenerateKek(): Array<number>
+export declare function aes256KwGenerateKek(): Buffer
 
-export declare function aes256KwUnwrapKey(kek: Array<number>, wrappedKey: Array<number>): Array<number>
+export declare function aes256KwUnwrapKey(kek: Uint8Array, wrappedKey: Uint8Array): Buffer
 
-export declare function aes256KwUnwrapKeyWithPadding(kek: Array<number>, wrappedKey: Array<number>): Array<number>
+export declare function aes256KwUnwrapKeyWithPadding(kek: Uint8Array, wrappedKey: Uint8Array): Buffer
 
-export declare function aes256KwWrapKey(kek: Array<number>, keyToWrap: Array<number>): Array<number>
+export declare function aes256KwWrapKey(kek: Uint8Array, keyToWrap: Uint8Array): Buffer
 
-export declare function aes256KwWrapKeyWithPadding(kek: Array<number>, keyToWrap: Array<number>): Array<number>
+export declare function aes256KwWrapKeyWithPadding(kek: Uint8Array, keyToWrap: Uint8Array): Buffer
 
-export declare function aes256Open(aesKey: Array<number>, sealed: Array<number>, aad?: Array<number> | undefined | null): Array<number>
+export declare function aes256Open(aesKey: Uint8Array, sealed: Uint8Array, aad?: Uint8Array | undefined | null): Buffer
 
-export declare function aes256Seal(aesKey: Array<number>, plaintext: Array<number>, aad?: Array<number> | undefined | null): Array<number>
+export declare function aes256Seal(aesKey: Uint8Array, plaintext: Uint8Array, aad?: Uint8Array | undefined | null): Buffer
 
-export declare function aesGcmSivNonce(): Array<number>
+export declare function aesGcmSivNonce(): Buffer
 
-export declare function aesNonce(): Array<number>
+export declare function aesNonce(): Buffer
 
-export declare function argon2DeriveAes128Key(password: Array<number>): Array<number>
+export declare function argon2DeriveAes128Key(password: Uint8Array): Buffer
 
-export declare function argon2DeriveAes128KeyWithSalt(password: Array<number>, salt: Array<number>): Array<number>
+export declare function argon2DeriveAes128KeyWithSalt(password: Uint8Array, salt: Uint8Array): Buffer
 
-export declare function argon2DeriveAes256Key(password: Array<number>): Array<number>
+export declare function argon2DeriveAes256Key(password: Uint8Array): Buffer
 
-export declare function argon2DeriveAes256KeyWithSalt(password: Array<number>, salt: Array<number>): Array<number>
+export declare function argon2DeriveAes256KeyWithSalt(password: Uint8Array, salt: Uint8Array): Buffer
 
-export declare function argon2GenerateSalt(): Array<number>
+export declare function argon2GenerateSalt(): Buffer
 
 export declare function argon2Hash(password: string): string
 
@@ -121,21 +121,21 @@ export declare function argon2HashParams(memoryCost: number, iterations: number,
 
 export declare function argon2Verify(hashedPassword: string, passwordToVerify: string): boolean
 
-export declare function ascon128Decrypt(key: Array<number>, nonce: Array<number>, ciphertext: Array<number>): Array<number>
+export declare function ascon128Decrypt(key: Uint8Array, nonce: Uint8Array, ciphertext: Uint8Array): Buffer
 
-export declare function ascon128DecryptWithAad(key: Array<number>, nonce: Array<number>, ciphertext: Array<number>, aad: Array<number>): Array<number>
+export declare function ascon128DecryptWithAad(key: Uint8Array, nonce: Uint8Array, ciphertext: Uint8Array, aad: Uint8Array): Buffer
 
-export declare function ascon128Encrypt(key: Array<number>, nonce: Array<number>, plaintext: Array<number>): Array<number>
+export declare function ascon128Encrypt(key: Uint8Array, nonce: Uint8Array, plaintext: Uint8Array): Buffer
 
-export declare function ascon128EncryptWithAad(key: Array<number>, nonce: Array<number>, plaintext: Array<number>, aad: Array<number>): Array<number>
+export declare function ascon128EncryptWithAad(key: Uint8Array, nonce: Uint8Array, plaintext: Uint8Array, aad: Uint8Array): Buffer
 
-export declare function ascon128KeyGenerate(): Array<number>
+export declare function ascon128KeyGenerate(): Buffer
 
-export declare function ascon128NonceGenerate(): Array<number>
+export declare function ascon128NonceGenerate(): Buffer
 
-export declare function ascon128Open(key: Array<number>, sealed: Array<number>, aad?: Array<number> | undefined | null): Array<number>
+export declare function ascon128Open(key: Uint8Array, sealed: Uint8Array, aad?: Uint8Array | undefined | null): Buffer
 
-export declare function ascon128Seal(key: Array<number>, plaintext: Array<number>, aad?: Array<number> | undefined | null): Array<number>
+export declare function ascon128Seal(key: Uint8Array, plaintext: Uint8Array, aad?: Uint8Array | undefined | null): Buffer
 
 export declare function bcryptHash(passwordToHash: string): string
 
@@ -143,37 +143,37 @@ export declare function bcryptHashParams(cost: number, password: string): string
 
 export declare function bcryptVerify(hashedPassword: string, passwordToVerify: string): boolean
 
-export declare function blake2Sha256(dataToHash: Array<number>): Array<number>
+export declare function blake2Sha256(dataToHash: Uint8Array): Buffer
 
-export declare function blake2Sha256Verify(dataToHash: Array<number>, dataToVerify: Array<number>): boolean
+export declare function blake2Sha256Verify(dataToHash: Uint8Array, dataToVerify: Uint8Array): boolean
 
-export declare function blake2Sha512(dataToHash: Array<number>): Array<number>
+export declare function blake2Sha512(dataToHash: Uint8Array): Buffer
 
-export declare function blake2Sha512Verify(dataToHash: Array<number>, dataToVerify: Array<number>): boolean
+export declare function blake2Sha512Verify(dataToHash: Uint8Array, dataToVerify: Uint8Array): boolean
 
 export interface CASED25519KeyPairResult {
-  privateKey: Array<number>
-  publicKey: Array<number>
+  privateKey: Buffer
+  publicKey: Buffer
 }
 
 export interface CASMlDsaKeyPairResult {
-  signingKey: Array<number>
-  verificationKey: Array<number>
+  signingKey: Buffer
+  verificationKey: Buffer
 }
 
 export interface CASMlKemEncapResult {
-  ciphertext: Array<number>
-  sharedSecret: Array<number>
+  ciphertext: Buffer
+  sharedSecret: Buffer
 }
 
 export interface CASMlKemKeyPairResult {
-  secretKey: Array<number>
-  publicKey: Array<number>
+  secretKey: Buffer
+  publicKey: Buffer
 }
 
 export interface CASPbkdf2Result {
-  derivedKey: Array<number>
-  salt: Array<number>
+  derivedKey: Buffer
+  salt: Buffer
 }
 
 export interface CASRSAKeyPairResult {
@@ -182,114 +182,114 @@ export interface CASRSAKeyPairResult {
 }
 
 export interface CASSlhDsaKeyPairResult {
-  signingKey: Array<number>
-  verificationKey: Array<number>
+  signingKey: Buffer
+  verificationKey: Buffer
 }
 
 export interface CASx25519SecretPublicKeyResult {
-  publicKey: Array<number>
-  secretKey: Array<number>
+  publicKey: Buffer
+  secretKey: Buffer
 }
 
-export declare function chacha20Poly1305Decrypt(key: Array<number>, nonce: Array<number>, ciphertext: Array<number>): Array<number>
+export declare function chacha20Poly1305Decrypt(key: Uint8Array, nonce: Uint8Array, ciphertext: Uint8Array): Buffer
 
-export declare function chacha20Poly1305DecryptWithAad(key: Array<number>, nonce: Array<number>, ciphertext: Array<number>, aad: Array<number>): Array<number>
+export declare function chacha20Poly1305DecryptWithAad(key: Uint8Array, nonce: Uint8Array, ciphertext: Uint8Array, aad: Uint8Array): Buffer
 
-export declare function chacha20Poly1305Encrypt(key: Array<number>, nonce: Array<number>, plaintext: Array<number>): Array<number>
+export declare function chacha20Poly1305Encrypt(key: Uint8Array, nonce: Uint8Array, plaintext: Uint8Array): Buffer
 
-export declare function chacha20Poly1305EncryptWithAad(key: Array<number>, nonce: Array<number>, plaintext: Array<number>, aad: Array<number>): Array<number>
+export declare function chacha20Poly1305EncryptWithAad(key: Uint8Array, nonce: Uint8Array, plaintext: Uint8Array, aad: Uint8Array): Buffer
 
-export declare function chacha20Poly1305Key(): Array<number>
+export declare function chacha20Poly1305Key(): Buffer
 
-export declare function chacha20Poly1305Nonce(): Array<number>
+export declare function chacha20Poly1305Nonce(): Buffer
 
-export declare function chacha20Poly1305Open(key: Array<number>, sealed: Array<number>, aad?: Array<number> | undefined | null): Array<number>
+export declare function chacha20Poly1305Open(key: Uint8Array, sealed: Uint8Array, aad?: Uint8Array | undefined | null): Buffer
 
-export declare function chacha20Poly1305Seal(key: Array<number>, plaintext: Array<number>, aad?: Array<number> | undefined | null): Array<number>
+export declare function chacha20Poly1305Seal(key: Uint8Array, plaintext: Uint8Array, aad?: Uint8Array | undefined | null): Buffer
 
-export declare function cmacAes128Sign(key: Array<number>, message: Array<number>): Array<number>
+export declare function cmacAes128Sign(key: Uint8Array, message: Uint8Array): Buffer
 
-export declare function cmacAes128Verify(key: Array<number>, message: Array<number>, signature: Array<number>): boolean
+export declare function cmacAes128Verify(key: Uint8Array, message: Uint8Array, signature: Uint8Array): boolean
 
-export declare function cmacAes256Sign(key: Array<number>, message: Array<number>): Array<number>
+export declare function cmacAes256Sign(key: Uint8Array, message: Uint8Array): Buffer
 
-export declare function cmacAes256Verify(key: Array<number>, message: Array<number>, signature: Array<number>): boolean
+export declare function cmacAes256Verify(key: Uint8Array, message: Uint8Array, signature: Uint8Array): boolean
 
 export declare function generateEd25519Keys(): CASED25519KeyPairResult
 
-export declare function generateInfoStr(): Array<number>
+export declare function generateInfoStr(): Buffer
 
 export declare function generateRsaKeys(keySize: number): CASRSAKeyPairResult
 
-export declare function hkdfSha256Derive(salt: Array<number>, ikm: Array<number>, info: Array<number>, length: number): Array<number>
+export declare function hkdfSha256Derive(salt: Uint8Array, ikm: Uint8Array, info: Uint8Array, length: number): Buffer
 
-export declare function hkdfSha256Expand(prk: Array<number>, info: Array<number>, length: number): Array<number>
+export declare function hkdfSha256Expand(prk: Uint8Array, info: Uint8Array, length: number): Buffer
 
-export declare function hkdfSha256Extract(salt: Array<number>, ikm: Array<number>): Array<number>
+export declare function hkdfSha256Extract(salt: Uint8Array, ikm: Uint8Array): Buffer
 
-export declare function hkdfSha512Derive(salt: Array<number>, ikm: Array<number>, info: Array<number>, length: number): Array<number>
+export declare function hkdfSha512Derive(salt: Uint8Array, ikm: Uint8Array, info: Uint8Array, length: number): Buffer
 
-export declare function hkdfSha512Expand(prk: Array<number>, info: Array<number>, length: number): Array<number>
+export declare function hkdfSha512Expand(prk: Uint8Array, info: Uint8Array, length: number): Buffer
 
-export declare function hkdfSha512Extract(salt: Array<number>, ikm: Array<number>): Array<number>
+export declare function hkdfSha512Extract(salt: Uint8Array, ikm: Uint8Array): Buffer
 
-export declare function hmacSha2256Sign(key: Array<number>, message: Array<number>): Array<number>
+export declare function hmacSha2256Sign(key: Uint8Array, message: Uint8Array): Buffer
 
-export declare function hmacSha2256Verify(key: Array<number>, message: Array<number>, signature: Array<number>): boolean
+export declare function hmacSha2256Verify(key: Uint8Array, message: Uint8Array, signature: Uint8Array): boolean
 
-export declare function hmacSha2384Sign(key: Array<number>, message: Array<number>): Array<number>
+export declare function hmacSha2384Sign(key: Uint8Array, message: Uint8Array): Buffer
 
-export declare function hmacSha2384Verify(key: Array<number>, message: Array<number>, signature: Array<number>): boolean
+export declare function hmacSha2384Verify(key: Uint8Array, message: Uint8Array, signature: Uint8Array): boolean
 
-export declare function hmacSha2512Sign(key: Array<number>, message: Array<number>): Array<number>
+export declare function hmacSha2512Sign(key: Uint8Array, message: Uint8Array): Buffer
 
-export declare function hmacSha2512Verify(key: Array<number>, message: Array<number>, signature: Array<number>): boolean
+export declare function hmacSha2512Verify(key: Uint8Array, message: Uint8Array, signature: Uint8Array): boolean
 
-export declare function hmacSha3256Sign(key: Array<number>, message: Array<number>): Array<number>
+export declare function hmacSha3256Sign(key: Uint8Array, message: Uint8Array): Buffer
 
-export declare function hmacSha3256Verify(key: Array<number>, message: Array<number>, signature: Array<number>): boolean
+export declare function hmacSha3256Verify(key: Uint8Array, message: Uint8Array, signature: Uint8Array): boolean
 
-export declare function hmacSha3384Sign(key: Array<number>, message: Array<number>): Array<number>
+export declare function hmacSha3384Sign(key: Uint8Array, message: Uint8Array): Buffer
 
-export declare function hmacSha3384Verify(key: Array<number>, message: Array<number>, signature: Array<number>): boolean
+export declare function hmacSha3384Verify(key: Uint8Array, message: Uint8Array, signature: Uint8Array): boolean
 
-export declare function hmacSha3512Sign(key: Array<number>, message: Array<number>): Array<number>
+export declare function hmacSha3512Sign(key: Uint8Array, message: Uint8Array): Buffer
 
-export declare function hmacSha3512Verify(key: Array<number>, message: Array<number>, signature: Array<number>): boolean
+export declare function hmacSha3512Verify(key: Uint8Array, message: Uint8Array, signature: Uint8Array): boolean
 
-export declare function hpkeDecrypt(ciphertext: Array<number>, privateKey: Array<number>, encappedKey: Array<number>, tag: Array<number>, infoStr: Array<number>, aad: Array<number>): Array<number>
+export declare function hpkeDecrypt(ciphertext: Uint8Array, privateKey: Uint8Array, encappedKey: Uint8Array, tag: Uint8Array, infoStr: Uint8Array, aad: Uint8Array): Buffer
 
-export declare function hpkeEncrypt(plaintext: Array<number>, publicKey: Array<number>, infoStr: Array<number>, aad: Array<number>): HpkeEncryptResult
+export declare function hpkeEncrypt(plaintext: Uint8Array, publicKey: Uint8Array, infoStr: Uint8Array, aad: Uint8Array): HpkeEncryptResult
 
 export interface HpkeEncryptResult {
-  tag: Array<number>
-  ciphertext: Array<number>
-  encapsulatedKey: Array<number>
+  tag: Buffer
+  ciphertext: Buffer
+  encapsulatedKey: Buffer
 }
 
 export declare function hpkeGenerateKeypair(): HpkeKeyResult
 
 export interface HpkeKeyResult {
-  publicKey: Array<number>
-  secretKey: Array<number>
-  infoStr: Array<number>
+  publicKey: Buffer
+  secretKey: Buffer
+  infoStr: Buffer
 }
 
 export declare function mlDsa65GenerateKeyPair(): CASMlDsaKeyPairResult
 
-export declare function mlDsa65Sign(message: Array<number>, signingKey: Array<number>): Array<number>
+export declare function mlDsa65Sign(message: Uint8Array, signingKey: Uint8Array): Buffer
 
-export declare function mlDsa65Verify(message: Array<number>, signature: Array<number>, verificationKey: Array<number>): boolean
+export declare function mlDsa65Verify(message: Uint8Array, signature: Uint8Array, verificationKey: Uint8Array): boolean
 
-export declare function mlKem1024Decapsulate(secretKey: Array<number>, ciphertext: Array<number>): Array<number>
+export declare function mlKem1024Decapsulate(secretKey: Uint8Array, ciphertext: Uint8Array): Buffer
 
-export declare function mlKem1024Encapsulate(publicKey: Array<number>): CASMlKemEncapResult
+export declare function mlKem1024Encapsulate(publicKey: Uint8Array): CASMlKemEncapResult
 
 export declare function mlKem1024GenerateKeyPair(): CASMlKemKeyPairResult
 
-export declare function pbkdf2Derive(password: Array<number>, numberOfIterations: number): CASPbkdf2Result
+export declare function pbkdf2Derive(password: Uint8Array, numberOfIterations: number): CASPbkdf2Result
 
-export declare function pbkdf2DeriveWithSalt(password: Array<number>, numberOfIterations: number, salt: Array<number>): Array<number>
+export declare function pbkdf2DeriveWithSalt(password: Uint8Array, numberOfIterations: number, salt: Uint8Array): Buffer
 
 export declare function scryptHash(passwordToHash: string): string
 
@@ -297,48 +297,48 @@ export declare function scryptHashParams(password: string, cpuMemoryCost: number
 
 export declare function scryptVerify(hashedPassword: string, passwordToVerify: string): boolean
 
-export declare function sha256(dataToHash: Array<number>): Array<number>
+export declare function sha256(dataToHash: Uint8Array): Buffer
 
-export declare function sha256Verify(dataToHash: Array<number>, dataToVerify: Array<number>): boolean
+export declare function sha256Verify(dataToHash: Uint8Array, dataToVerify: Uint8Array): boolean
 
-export declare function sha2Hash256(dataToHash: Array<number>): Array<number>
+export declare function sha2Hash256(dataToHash: Uint8Array): Buffer
 
-export declare function sha2Hash256Verify(hashToVerify: Array<number>, dataToVerify: Array<number>): boolean
+export declare function sha2Hash256Verify(hashToVerify: Uint8Array, dataToVerify: Uint8Array): boolean
 
-export declare function sha2Hash512(dataToHash: Array<number>): Array<number>
+export declare function sha2Hash512(dataToHash: Uint8Array): Buffer
 
-export declare function sha2Hash512Verify(hashToVerify: Array<number>, dataToVerify: Array<number>): boolean
+export declare function sha2Hash512Verify(hashToVerify: Uint8Array, dataToVerify: Uint8Array): boolean
 
-export declare function sha512(dataToHash: Array<number>): Array<number>
+export declare function sha512(dataToHash: Uint8Array): Buffer
 
-export declare function sha512Verify(dataToHash: Array<number>, dataToVerify: Array<number>): boolean
+export declare function sha512Verify(dataToHash: Uint8Array, dataToVerify: Uint8Array): boolean
 
-export declare function signEd25519(privateKey: Array<number>, message: Array<number>): Array<number>
+export declare function signEd25519(privateKey: Uint8Array, message: Uint8Array): Buffer
 
-export declare function signRsa(privateKey: string, message: Array<number>): Array<number>
+export declare function signRsa(privateKey: string, message: Uint8Array): Buffer
 
-export declare function signRsaPss(privateKey: string, message: Array<number>): Array<number>
+export declare function signRsaPss(privateKey: string, message: Uint8Array): Buffer
 
 export declare function slhDsaGenerateKeyPair(): CASSlhDsaKeyPairResult
 
-export declare function slhDsaSign(message: Array<number>, signingKey: Array<number>): Array<number>
+export declare function slhDsaSign(message: Uint8Array, signingKey: Uint8Array): Buffer
 
-export declare function slhDsaVerify(message: Array<number>, signature: Array<number>, verificationKey: Array<number>): boolean
+export declare function slhDsaVerify(message: Uint8Array, signature: Uint8Array, verificationKey: Uint8Array): boolean
 
-export declare function verifyEd25519(publicKey: Array<number>, message: Array<number>, signature: Array<number>): boolean
+export declare function verifyEd25519(publicKey: Uint8Array, message: Uint8Array, signature: Uint8Array): boolean
 
-export declare function verifyEd25519WithKeyPair(keyPair: Array<number>, message: Array<number>, signature: Array<number>): boolean
+export declare function verifyEd25519WithKeyPair(keyPair: Uint8Array, message: Uint8Array, signature: Uint8Array): boolean
 
-export declare function verifyRsa(publicKey: string, message: Array<number>, signature: Array<number>): boolean
+export declare function verifyRsa(publicKey: string, message: Uint8Array, signature: Uint8Array): boolean
 
-export declare function verifyRsaPss(publicKey: string, message: Array<number>, signature: Array<number>): boolean
+export declare function verifyRsaPss(publicKey: string, message: Uint8Array, signature: Uint8Array): boolean
 
-export declare function x25519DiffieHellman(mySecretKey: Array<number>, usersPublicKey: Array<number>): Array<number>
+export declare function x25519DiffieHellman(mySecretKey: Uint8Array, usersPublicKey: Uint8Array): Buffer
 
 export declare function x25519GenerateSecretAndPublicKey(): CASx25519SecretPublicKeyResult
 
-export declare function ztsdCompress(data: Array<number>, level: number): Array<number>
+export declare function ztsdCompress(data: Uint8Array, level: number): Buffer
 
-export declare function ztsdDecompress(data: Array<number>): Array<number>
+export declare function ztsdDecompress(data: Uint8Array): Buffer
 
-export declare function ztsdDecompressWithLimit(data: Array<number>, maxOutputSize: number): Array<number>
+export declare function ztsdDecompressWithLimit(data: Uint8Array, maxOutputSize: number): Buffer

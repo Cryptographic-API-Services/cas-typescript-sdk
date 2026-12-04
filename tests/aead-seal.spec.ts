@@ -9,7 +9,7 @@ import {
 } from "../src-ts/index";
 import { areEqual } from "./helpers/array";
 
-type Bytes = Array<number>;
+type Bytes = Uint8Array;
 
 interface SealCipher {
   name: string;
@@ -77,7 +77,7 @@ const ciphers: SealCipher[] = [
   },
 ];
 
-const toBytes = (text: string): Bytes => Array.from(new TextEncoder().encode(text));
+const toBytes = (text: string): Bytes => new TextEncoder().encode(text);
 
 function expectCode(fn: () => unknown, code: CasErrorCode): void {
   let caught: unknown;
@@ -100,7 +100,7 @@ for (const cipher of ciphers) {
       const sealed = cipher.seal(key, plaintext);
       expect(sealed.length).toBe(cipher.nonceLength + plaintext.length + TAG_LENGTH);
       expect(areEqual(cipher.open(key, sealed), plaintext)).toBe(true);
-      expect(areEqual(cipher.open(key, sealed, []), plaintext)).toBe(true);
+      expect(areEqual(cipher.open(key, sealed, new Uint8Array(0)), plaintext)).toBe(true);
     });
 
     test("round trip with AAD", () => {
@@ -111,16 +111,16 @@ for (const cipher of ciphers) {
 
     test("round trip of an empty plaintext", () => {
       const key = cipher.key();
-      const sealed = cipher.seal(key, []);
+      const sealed = cipher.seal(key, new Uint8Array(0));
       expect(sealed.length).toBe(cipher.nonceLength + TAG_LENGTH);
-      expect(cipher.open(key, sealed)).toEqual([]);
+      expect(cipher.open(key, sealed)).toEqual(new Uint8Array(0));
     });
 
     test("tampered nonce, ciphertext or tag throws CAS_DECRYPTION_FAILED", () => {
       const key = cipher.key();
       const sealed = cipher.seal(key, plaintext, aad);
       for (const index of [0, cipher.nonceLength, sealed.length - 1]) {
-        const tampered = [...sealed];
+        const tampered = Buffer.from(sealed);
         tampered[index] ^= 0x01;
         expectCode(() => cipher.open(key, tampered, aad), CasErrorCode.DecryptionFailed);
       }
@@ -155,9 +155,9 @@ for (const cipher of ciphers) {
 
     test("a blob shorter than nonce + tag throws CAS_INVALID_INPUT", () => {
       const key = cipher.key();
-      const sealed = cipher.seal(key, []);
+      const sealed = cipher.seal(key, new Uint8Array(0));
       expectCode(() => cipher.open(key, sealed.slice(0, -1)), CasErrorCode.InvalidInput);
-      expectCode(() => cipher.open(key, []), CasErrorCode.InvalidInput);
+      expectCode(() => cipher.open(key, new Uint8Array(0)), CasErrorCode.InvalidInput);
     });
 
     test("sealed blob is nonce || ciphertext || tag, readable by decrypt", () => {

@@ -25,11 +25,11 @@ export class HmacWrapper {
      * @param message The message to authenticate
      * @returns The 32-byte HMAC-SHA2-256 tag
      */
-    public hmacSha2256SignBytes(key: Array<number>, message: Array<number> | null | undefined): Array<number> {
+    public hmacSha2256SignBytes(key: Uint8Array, message: Uint8Array | null | undefined): Buffer {
         if (key?.length === 0) {
             throw new Error("Must provide an allocated key");
         }
-        return hmacSha2256Sign(key, message ?? []);
+        return hmacSha2256Sign(key, message ?? new Uint8Array(0));
     }
 
     /**
@@ -39,14 +39,14 @@ export class HmacWrapper {
      * @param signature The 32-byte tag to verify
      * @returns True if the tag is valid for the key and message
      */
-    public hmacSha2256VerifyBytes(key: Array<number>, message: Array<number> | null | undefined, signature: Array<number>): boolean {
+    public hmacSha2256VerifyBytes(key: Uint8Array, message: Uint8Array | null | undefined, signature: Uint8Array): boolean {
         if (key?.length === 0) {
             throw new Error("Must provide an allocated key");
         }
         if (signature?.length === 0) {
             throw new Error("Must provide an allocated signature");
         }
-        return hmacSha2256Verify(key, message ?? [], signature);
+        return hmacSha2256Verify(key, message ?? new Uint8Array(0), signature);
     }
 
     /**
@@ -55,11 +55,11 @@ export class HmacWrapper {
      * @param message The message to authenticate
      * @returns The 48-byte HMAC-SHA2-384 tag
      */
-    public hmacSha2384SignBytes(key: Array<number>, message: Array<number> | null | undefined): Array<number> {
+    public hmacSha2384SignBytes(key: Uint8Array, message: Uint8Array | null | undefined): Buffer {
         if (key?.length === 0) {
             throw new Error("Must provide an allocated key");
         }
-        return hmacSha2384Sign(key, message ?? []);
+        return hmacSha2384Sign(key, message ?? new Uint8Array(0));
     }
 
     /**
@@ -69,14 +69,14 @@ export class HmacWrapper {
      * @param signature The 48-byte tag to verify
      * @returns True if the tag is valid for the key and message
      */
-    public hmacSha2384VerifyBytes(key: Array<number>, message: Array<number> | null | undefined, signature: Array<number>): boolean {
+    public hmacSha2384VerifyBytes(key: Uint8Array, message: Uint8Array | null | undefined, signature: Uint8Array): boolean {
         if (key?.length === 0) {
             throw new Error("Must provide an allocated key");
         }
         if (signature?.length === 0) {
             throw new Error("Must provide an allocated signature");
         }
-        return hmacSha2384Verify(key, message ?? [], signature);
+        return hmacSha2384Verify(key, message ?? new Uint8Array(0), signature);
     }
 
     /**
@@ -85,11 +85,11 @@ export class HmacWrapper {
      * @param message The message to authenticate
      * @returns The 64-byte HMAC-SHA2-512 tag
      */
-    public hmacSha2512SignBytes(key: Array<number>, message: Array<number> | null | undefined): Array<number> {
+    public hmacSha2512SignBytes(key: Uint8Array, message: Uint8Array | null | undefined): Buffer {
         if (key?.length === 0) {
             throw new Error("Must provide an allocated key");
         }
-        return hmacSha2512Sign(key, message ?? []);
+        return hmacSha2512Sign(key, message ?? new Uint8Array(0));
     }
 
     /**
@@ -99,14 +99,14 @@ export class HmacWrapper {
      * @param signature The 64-byte tag to verify
      * @returns True if the tag is valid for the key and message
      */
-    public hmacSha2512VerifyBytes(key: Array<number>, message: Array<number> | null | undefined, signature: Array<number>): boolean {
+    public hmacSha2512VerifyBytes(key: Uint8Array, message: Uint8Array | null | undefined, signature: Uint8Array): boolean {
         if (key?.length === 0) {
             throw new Error("Must provide an allocated key");
         }
         if (signature?.length === 0) {
             throw new Error("Must provide an allocated signature");
         }
-        return hmacSha2512Verify(key, message ?? [], signature);
+        return hmacSha2512Verify(key, message ?? new Uint8Array(0), signature);
     }
 
     /**
@@ -115,11 +115,11 @@ export class HmacWrapper {
      * @param message The message to authenticate
      * @returns The 32-byte HMAC-SHA3-256 tag
      */
-    public hmacSha3256SignBytes(key: Array<number>, message: Array<number> | null | undefined): Array<number> {
+    public hmacSha3256SignBytes(key: Uint8Array, message: Uint8Array | null | undefined): Buffer {
         if (key?.length === 0) {
             throw new Error("Must provide an allocated key");
         }
-        return hmacSha3256Sign(key, message ?? []);
+        return hmacSha3256Sign(key, message ?? new Uint8Array(0));
     }
 
     /**
@@ -129,14 +129,14 @@ export class HmacWrapper {
      * @param signature The 32-byte tag to verify
      * @returns True if the tag is valid for the key and message
      */
-    public hmacSha3256VerifyBytes(key: Array<number>, message: Array<number> | null | undefined, signature: Array<number>): boolean {
+    public hmacSha3256VerifyBytes(key: Uint8Array, message: Uint8Array | null | undefined, signature: Uint8Array): boolean {
         if (key?.length === 0) {
             throw new Error("Must provide an allocated key");
         }
         if (signature?.length === 0) {
             throw new Error("Must provide an allocated signature");
         }
-        return hmacSha3256Verify(key, message ?? [], signature);
+        return hmacSha3256Verify(key, message ?? new Uint8Array(0), signature);
     }
 
     /**
@@ -145,11 +145,11 @@ export class HmacWrapper {
      * @param message The message to authenticate
      * @returns The 48-byte HMAC-SHA3-384 tag
      */
-    public hmacSha3384SignBytes(key: Array<number>, message: Array<number> | null | undefined): Array<number> {
+    public hmacSha3384SignBytes(key: Uint8Array, message: Uint8Array | null | undefined): Buffer {
         if (key?.length === 0) {
             throw new Error("Must provide an allocated key");
         }
-        return hmacSha3384Sign(key, message ?? []);
+        return hmacSha3384Sign(key, message ?? new Uint8Array(0));
     }
 
     /**
@@ -159,14 +159,14 @@ export class HmacWrapper {
      * @param signature The 48-byte tag to verify
      * @returns True if the tag is valid for the key and message
      */
-    public hmacSha3384VerifyBytes(key: Array<number>, message: Array<number> | null | undefined, signature: Array<number>): boolean {
+    public hmacSha3384VerifyBytes(key: Uint8Array, message: Uint8Array | null | undefined, signature: Uint8Array): boolean {
         if (key?.length === 0) {
             throw new Error("Must provide an allocated key");
         }
         if (signature?.length === 0) {
             throw new Error("Must provide an allocated signature");
         }
-        return hmacSha3384Verify(key, message ?? [], signature);
+        return hmacSha3384Verify(key, message ?? new Uint8Array(0), signature);
     }
 
     /**
@@ -175,11 +175,11 @@ export class HmacWrapper {
      * @param message The message to authenticate
      * @returns The 64-byte HMAC-SHA3-512 tag
      */
-    public hmacSha3512SignBytes(key: Array<number>, message: Array<number> | null | undefined): Array<number> {
+    public hmacSha3512SignBytes(key: Uint8Array, message: Uint8Array | null | undefined): Buffer {
         if (key?.length === 0) {
             throw new Error("Must provide an allocated key");
         }
-        return hmacSha3512Sign(key, message ?? []);
+        return hmacSha3512Sign(key, message ?? new Uint8Array(0));
     }
 
     /**
@@ -189,21 +189,21 @@ export class HmacWrapper {
      * @param signature The 64-byte tag to verify
      * @returns True if the tag is valid for the key and message
      */
-    public hmacSha3512VerifyBytes(key: Array<number>, message: Array<number> | null | undefined, signature: Array<number>): boolean {
+    public hmacSha3512VerifyBytes(key: Uint8Array, message: Uint8Array | null | undefined, signature: Uint8Array): boolean {
         if (key?.length === 0) {
             throw new Error("Must provide an allocated key");
         }
         if (signature?.length === 0) {
             throw new Error("Must provide an allocated signature");
         }
-        return hmacSha3512Verify(key, message ?? [], signature);
+        return hmacSha3512Verify(key, message ?? new Uint8Array(0), signature);
     }
 
     /**
      * HMAC-SHA2-256, under its previous name.
      * @deprecated Use {@link HmacWrapper.hmacSha2256SignBytes}, which says that the hash is SHA-2.
      */
-    public hmacSignBytes(key: Array<number>, message: Array<number> | null | undefined): Array<number> {
+    public hmacSignBytes(key: Uint8Array, message: Uint8Array | null | undefined): Buffer {
         return this.hmacSha2256SignBytes(key, message);
     }
 
@@ -211,7 +211,7 @@ export class HmacWrapper {
      * HMAC-SHA2-256, under its previous name.
      * @deprecated Use {@link HmacWrapper.hmacSha2256VerifyBytes}, which says that the hash is SHA-2.
      */
-    public hmacVerifyBytes(key: Array<number>, message: Array<number> | null | undefined, signature: Array<number>): boolean {
+    public hmacVerifyBytes(key: Uint8Array, message: Uint8Array | null | undefined, signature: Uint8Array): boolean {
         return this.hmacSha2256VerifyBytes(key, message, signature);
     }
 
@@ -219,7 +219,7 @@ export class HmacWrapper {
      * HMAC-SHA2-512, under its previous name.
      * @deprecated Use {@link HmacWrapper.hmacSha2512SignBytes}, which says that the hash is SHA-2.
      */
-    public hmacSha512SignBytes(key: Array<number>, message: Array<number> | null | undefined): Array<number> {
+    public hmacSha512SignBytes(key: Uint8Array, message: Uint8Array | null | undefined): Buffer {
         return this.hmacSha2512SignBytes(key, message);
     }
 
@@ -227,7 +227,7 @@ export class HmacWrapper {
      * HMAC-SHA2-512, under its previous name.
      * @deprecated Use {@link HmacWrapper.hmacSha2512VerifyBytes}, which says that the hash is SHA-2.
      */
-    public hmacSha512VerifyBytes(key: Array<number>, message: Array<number> | null | undefined, signature: Array<number>): boolean {
+    public hmacSha512VerifyBytes(key: Uint8Array, message: Uint8Array | null | undefined, signature: Uint8Array): boolean {
         return this.hmacSha2512VerifyBytes(key, message, signature);
     }
 }

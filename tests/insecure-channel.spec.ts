@@ -21,7 +21,7 @@ test.describe("Insecure Channel Tests", () => {
 
       const tohashed: string = "This is my encrypt text";
       const encoder = new TextEncoder();
-      const toEncrypt: Array<number> = Array.from(encoder.encode(tohashed));
+      const toEncrypt: Uint8Array = encoder.encode(tohashed);
 
       const nonce = aesWrapper.generateAESNonce();
 
@@ -47,7 +47,7 @@ test.describe("Insecure Channel Tests", () => {
 
       const tohashed: string = "This is my encrypt text";
       const encoder = new TextEncoder();
-      const toEncrypt: Array<number> = Array.from(encoder.encode(tohashed));
+      const toEncrypt: Uint8Array = encoder.encode(tohashed);
 
       const nonce = aesWrapper.generateAESNonce();
 
@@ -85,8 +85,9 @@ test.describe("Insecure Channel Tests", () => {
     test("Low-order peer public keys are rejected", () => {
       const x25519Wrapper = new X25519Wrapper();
       const alice_keys = x25519Wrapper.generateSecretAndPublicKey();
-      const identity = new Array(32).fill(0);
-      const orderOne = [1, ...new Array(31).fill(0)];
+      const identity = Buffer.alloc(32, 0);
+      const orderOne = Buffer.alloc(32, 0);
+      orderOne[0] = 1;
       expect(() => x25519Wrapper.generateSharedSecret(alice_keys.secretKey, identity)).toThrow();
       expect(() => x25519Wrapper.generateSharedSecret(alice_keys.secretKey, orderOne)).toThrow();
     });

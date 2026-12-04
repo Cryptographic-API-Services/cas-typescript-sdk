@@ -25,10 +25,10 @@ export class MlDsa65Wrapper {
      * same message with the same key always yields the same signature.
      * @param message
      * @param signingKey
-     * @returns Array<number>
+     * @returns Buffer
      */
 
-    public sign(message: Array<number>, signingKey: Array<number>): Array<number> {
+    public sign(message: Uint8Array, signingKey: Uint8Array): Buffer {
         return mlDsa65Sign(message, signingKey);
     }
 
@@ -42,7 +42,7 @@ export class MlDsa65Wrapper {
      * @returns boolean
      */
 
-    public verify(message: Array<number>, signature: Array<number>, verificationKey: Array<number>): boolean {
+    public verify(message: Uint8Array, signature: Uint8Array, verificationKey: Uint8Array): boolean {
         return mlDsa65Verify(message, signature, verificationKey);
     }
 }

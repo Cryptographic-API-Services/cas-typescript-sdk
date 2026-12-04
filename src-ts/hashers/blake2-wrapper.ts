@@ -15,8 +15,8 @@ export class Blake2Wrapper implements IHasherBase {
    * @returns The hashed output
    */
 
-  hash512(dataToHash: HashInput): number[] {
-    return blake2Sha512(dataToHash ?? []);
+  hash512(dataToHash: HashInput): Buffer {
+    return blake2Sha512(dataToHash ?? new Uint8Array(0));
   }
 
   /**
@@ -28,7 +28,7 @@ export class Blake2Wrapper implements IHasherBase {
    */
 
   verify512(hashToVerify: HashInput, dataToVerify: HashInput): boolean {
-    return blake2Sha512Verify(hashToVerify ?? [], dataToVerify ?? []);
+    return blake2Sha512Verify(hashToVerify ?? new Uint8Array(0), dataToVerify ?? new Uint8Array(0));
   }
 
   /**
@@ -39,8 +39,8 @@ export class Blake2Wrapper implements IHasherBase {
    * @returns The hashed output
    */
 
-  hash256(dataToHash: HashInput): number[] {
-    return blake2Sha256(dataToHash ?? []);
+  hash256(dataToHash: HashInput): Buffer {
+    return blake2Sha256(dataToHash ?? new Uint8Array(0));
   }
 
   /**
@@ -53,6 +53,6 @@ export class Blake2Wrapper implements IHasherBase {
    */
 
   verify256(hashToVerify: HashInput, dataToVerify: HashInput): boolean {
-    return blake2Sha256Verify(hashToVerify ?? [], dataToVerify ?? []);
+    return blake2Sha256Verify(hashToVerify ?? new Uint8Array(0), dataToVerify ?? new Uint8Array(0));
   }
 }

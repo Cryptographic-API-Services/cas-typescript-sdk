@@ -10,7 +10,7 @@ test.describe("Symmetric Tests", () => {
     const aesNonce = aesWrapper.generateAESNonce();
     const tohashed: string = "This is my array to encrypt";
     const encoder = new TextEncoder();
-    const tohashBytes: Array<number> = Array.from(encoder.encode(tohashed));
+    const tohashBytes: Uint8Array = encoder.encode(tohashed);
     const ciphertext = aesWrapper.aes128Encrypt(aesKey, aesNonce, tohashBytes);
     const plaintxt = aesWrapper.aes128Decrypt(aesKey, aesNonce, ciphertext);
     var result = areEqual(plaintxt, tohashBytes);
@@ -23,7 +23,7 @@ test.describe("Symmetric Tests", () => {
     const aesNonce = aesWrapper.generateAESNonce();
     const tohashed: string = "This is my array to encrypt";
     const encoder = new TextEncoder();
-    const tohashBytes: Array<number> = Array.from(encoder.encode(tohashed));
+    const tohashBytes: Uint8Array = encoder.encode(tohashed);
     const ciphertext = aesWrapper.aes256Encrypt(aesKey, aesNonce, tohashBytes);
     const plaintxt = aesWrapper.aes256Decrypt(aesKey, aesNonce, ciphertext);
     var result = areEqual(plaintxt, tohashBytes);
@@ -32,10 +32,10 @@ test.describe("Symmetric Tests", () => {
 
   test("aes key from bytes validates length", () => {
     const aesWrapper: AESWrapper = new AESWrapper();
-    expect(() => aesWrapper.aes128KeyFromBytes([1, 2, 3])).toThrow();
-    expect(() => aesWrapper.aes256KeyFromBytes([1, 2, 3])).toThrow();
-    expect(aesWrapper.aes128KeyFromBytes(new Array(16).fill(0)).length).toBe(16);
-    expect(aesWrapper.aes256KeyFromBytes(new Array(32).fill(0)).length).toBe(32);
+    expect(() => aesWrapper.aes128KeyFromBytes(Uint8Array.of(1, 2, 3))).toThrow();
+    expect(() => aesWrapper.aes256KeyFromBytes(Uint8Array.of(1, 2, 3))).toThrow();
+    expect(aesWrapper.aes128KeyFromBytes(Buffer.alloc(16, 0)).length).toBe(16);
+    expect(aesWrapper.aes256KeyFromBytes(Buffer.alloc(32, 0)).length).toBe(32);
   });
 
   test("ase 256 X25519 Diffie-Hellman encrypt and decrypt", () => {
@@ -54,7 +54,7 @@ test.describe("Symmetric Tests", () => {
 
     const tohashed: string = "This is my array to encrypt";
     const encoder = new TextEncoder();
-    const tohashBytes: Array<number> = Array.from(encoder.encode(tohashed));
+    const tohashBytes: Uint8Array = encoder.encode(tohashed);
 
     const aliceCiphertext = aesWrapper.aes256Encrypt(aliceAesKey, nonce, tohashBytes);
     const bobPlaintext = aesWrapper.aes256Decrypt(bobAesKey, nonce, aliceCiphertext);
@@ -77,7 +77,7 @@ test.describe("Symmetric Tests", () => {
 
     const tohashed: string = "This is my array to encrypt";
     const encoder = new TextEncoder();
-    const tohashBytes: Array<number> = Array.from(encoder.encode(tohashed));
+    const tohashBytes: Uint8Array = encoder.encode(tohashed);
 
     const nonce = aesWrapper.generateAESNonce();
 

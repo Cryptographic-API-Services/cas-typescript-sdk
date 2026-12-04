@@ -24,10 +24,10 @@ export class ChaCha20Poly1305Wrapper {
      * @param plaintext
      * @param aad optional additional authenticated data: not encrypted or stored in the
      * output, but the same bytes must be passed to open. Omitting it is the same as empty AAD.
-     * @returns Array<number>
+     * @returns Buffer
      */
 
-    public seal(key: Array<number>, plaintext: Array<number>, aad?: Array<number>): Array<number> {
+    public seal(key: Uint8Array, plaintext: Uint8Array, aad?: Uint8Array): Buffer {
         return chacha20Poly1305Seal(key, plaintext, aad);
     }
 
@@ -39,10 +39,10 @@ export class ChaCha20Poly1305Wrapper {
      * @param key the key passed to seal
      * @param sealed output of seal
      * @param aad the AAD passed to seal, if any
-     * @returns Array<number>
+     * @returns Buffer
      */
 
-    public open(key: Array<number>, sealed: Array<number>, aad?: Array<number>): Array<number> {
+    public open(key: Uint8Array, sealed: Uint8Array, aad?: Uint8Array): Buffer {
         return chacha20Poly1305Open(key, sealed, aad);
     }
 
@@ -51,16 +51,16 @@ export class ChaCha20Poly1305Wrapper {
      * @returns returns a 256 bit ChaCha20-Poly1305 key
      */
 
-    public generateKey(): Array<number> {
+    public generateKey(): Buffer {
         return chacha20Poly1305Key();
     }
 
     /**
      * Generates a 96 bit ChaCha20-Poly1305 nonce
-     * @returns Array<number>
+     * @returns Buffer
      */
 
-    public generateNonce(): Array<number> {
+    public generateNonce(): Buffer {
         return chacha20Poly1305Nonce();
     }
 
@@ -71,10 +71,10 @@ export class ChaCha20Poly1305Wrapper {
      * @param key
      * @param nonce
      * @param plaintext
-     * @returns Array<number>
+     * @returns Buffer
      */
 
-    public encrypt(key: Array<number>, nonce: Array<number>, plaintext: Array<number>): Array<number> {
+    public encrypt(key: Uint8Array, nonce: Uint8Array, plaintext: Uint8Array): Buffer {
         return chacha20Poly1305Encrypt(key, nonce, plaintext);
     }
 
@@ -83,10 +83,10 @@ export class ChaCha20Poly1305Wrapper {
      * @param key
      * @param nonce
      * @param ciphertext
-     * @returns Array<number>
+     * @returns Buffer
      */
 
-    public decrypt(key: Array<number>, nonce: Array<number>, ciphertext: Array<number>): Array<number> {
+    public decrypt(key: Uint8Array, nonce: Uint8Array, ciphertext: Uint8Array): Buffer {
         return chacha20Poly1305Decrypt(key, nonce, ciphertext);
     }
 
@@ -103,10 +103,10 @@ export class ChaCha20Poly1305Wrapper {
      * @param nonce 12 byte nonce, used for this message only
      * @param plaintext
      * @param aad additional authenticated data
-     * @returns Array<number>
+     * @returns Buffer
      */
 
-    public encryptWithAad(key: Array<number>, nonce: Array<number>, plaintext: Array<number>, aad: Array<number>): Array<number> {
+    public encryptWithAad(key: Uint8Array, nonce: Uint8Array, plaintext: Uint8Array, aad: Uint8Array): Buffer {
         return chacha20Poly1305EncryptWithAad(key, nonce, plaintext, aad);
     }
 
@@ -117,10 +117,10 @@ export class ChaCha20Poly1305Wrapper {
      * @param nonce the nonce passed to encryptWithAad
      * @param ciphertext
      * @param aad the AAD passed to encryptWithAad
-     * @returns Array<number>
+     * @returns Buffer
      */
 
-    public decryptWithAad(key: Array<number>, nonce: Array<number>, ciphertext: Array<number>, aad: Array<number>): Array<number> {
+    public decryptWithAad(key: Uint8Array, nonce: Uint8Array, ciphertext: Uint8Array, aad: Uint8Array): Buffer {
         return chacha20Poly1305DecryptWithAad(key, nonce, ciphertext, aad);
     }
 }

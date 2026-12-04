@@ -23,7 +23,7 @@ export class HpkeWrapper {
      * @returns A byte array representing the info string
      */
     
-    public generateInfoString(): number[] {
+    public generateInfoString(): Buffer {
         return generateInfoStr();
     }
 
@@ -38,7 +38,7 @@ export class HpkeWrapper {
      * @returns HpkeEncryptResult
      */
     
-    public encrypt(plaintext: number[], publicKey: number[], infoStr: number[], aad: number[] = []): HpkeEncryptResult {
+    public encrypt(plaintext: Uint8Array, publicKey: Uint8Array, infoStr: Uint8Array, aad: Uint8Array = new Uint8Array(0)): HpkeEncryptResult {
         return hpkeEncrypt(plaintext, publicKey, infoStr, aad);
     }
 
@@ -54,7 +54,7 @@ export class HpkeWrapper {
      * @returns The decrypted message
      */
     
-    public decrypt(ciphertext: number[], privateKey: number[], encapsulatedKey: number[], tag: number[], infoStr: number[], aad: number[] = []): number[] {
+    public decrypt(ciphertext: Uint8Array, privateKey: Uint8Array, encapsulatedKey: Uint8Array, tag: Uint8Array, infoStr: Uint8Array, aad: Uint8Array = new Uint8Array(0)): Buffer {
         return hpkeDecrypt(ciphertext, privateKey, encapsulatedKey, tag, infoStr, aad);
     }
 }

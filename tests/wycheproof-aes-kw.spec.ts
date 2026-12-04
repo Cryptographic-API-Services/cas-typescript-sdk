@@ -8,7 +8,7 @@ import {
   loadWycheproof,
 } from "./helpers/wycheproof";
 
-type KeyWrapFn = (kek: number[], data: number[]) => number[];
+type KeyWrapFn = (kek: Uint8Array, data: Uint8Array) => Uint8Array;
 
 const SUPPORTED_KEY_SIZES = [128, 256];
 
@@ -34,7 +34,7 @@ const MODES: Array<{
   },
 ];
 
-function tryCall(fn: () => number[]): number[] | undefined {
+function tryCall(fn: () => Uint8Array): Uint8Array | undefined {
   try {
     return fn();
   } catch {

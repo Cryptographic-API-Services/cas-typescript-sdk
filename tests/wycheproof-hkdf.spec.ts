@@ -2,9 +2,9 @@ import { expect, test } from "@playwright/test";
 import { HkdfWrapper } from "../src-ts/kdf/hkdf";
 import { HkdfTestGroup, bytesToHex, hexToBytes, loadWycheproof } from "./helpers/wycheproof";
 
-type Extract = (salt: number[], ikm: number[]) => number[];
-type Expand = (prk: number[], info: number[], length: number) => number[];
-type Derive = (salt: number[], ikm: number[], info: number[], length: number) => number[];
+type Extract = (salt: Uint8Array, ikm: Uint8Array) => Uint8Array;
+type Expand = (prk: Uint8Array, info: Uint8Array, length: number) => Uint8Array;
+type Derive = (salt: Uint8Array, ikm: Uint8Array, info: Uint8Array, length: number) => Uint8Array;
 
 const hkdf = new HkdfWrapper();
 

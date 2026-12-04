@@ -10,6 +10,8 @@ CAS TypeScript SDK is a comprehensive cryptographic toolkit for Node.js, designe
 - **cas-lib version:** 2.x wraps [cas-lib 0.7.3](https://github.com/Cryptographic-API-Services/cas-lib/releases/tag/v0.7.3), pinned exactly in `Cargo.toml`.
 - **Release notes:** [Changelog](./CHANGELOG.md)
 
+> **Upgrading from 2.x?** 3.0 passes bytes as `Uint8Array` / `Buffer` instead of `Array<number>`. Read the [3.0 migration guide](./docs/MIGRATING-3.0.md).
+>
 > **Upgrading from 1.x?** 2.0 has breaking changes: RSA signatures, X25519-derived keys, PBKDF2 minimums, password-hasher bounds, zstd limits and more. Read the [2.0 migration guide](./docs/MIGRATING-2.0.md) before you upgrade.
 
 ## Features
@@ -33,10 +35,15 @@ The published native addon is compiled once, on Node.js 26, against Node-API (N-
 ## Secret key material
 The native addon installs [`ZeroAlloc`](https://crates.io/crates/zeroizing-alloc) as its global allocator, so Rust heap memory is zeroed when it is freed. That covers the copies of keys, passwords and shared secrets that the Rust layer and [cas-lib](https://github.com/Cryptographic-API-Services/cas-lib) make while they work.
 
-It does not cover the JavaScript side. Secrets you pass in as `Array<number>` or `string`, and secrets the SDK returns to you (generated keys, private keys, shared secrets, derived keys), live on the V8 heap. They stay there until the garbage collector reclaims them, and neither the SDK nor your code can reliably wipe them: V8 may copy, intern or move strings and arrays. So:
+Bytes cross into JavaScript as a `Buffer` backed by that same Rust allocation, not as a copy on the V8 heap. When JavaScript garbage-collects a returned key, shared secret or plaintext, the memory is freed through `ZeroAlloc` and zeroed. The garbage collector never moves it, so `key.fill(0)` clears the only copy as soon as you are done. Bytes you pass in are read from your `Uint8Array` without being copied onto the V8 heap.
 
-- keep secrets in scope only as long as you need them, and don't cache, log or serialize them;
-- prefer byte arrays over strings for secrets, and overwrite them (e.g. `key.fill(0)`) when you are done, knowing this only clears that one copy.
+What the SDK can't wipe:
+
+- **Strings.** RSA private keys (PEM) and the passwords passed to the password hashers are JavaScript strings, which are immutable and stay on the V8 heap until the garbage collector reuses the memory.
+- **Bytes you create yourself.** A `new Uint8Array(n)` of 64 bytes or less may live on the V8 heap, where the garbage collector can move it before you wipe it. Allocate key material with `Buffer.alloc`, or keep using the `Buffer` the SDK returned.
+- **Runtimes without external buffers**, such as Electron with the V8 sandbox. There napi falls back to copying the bytes into a Node-owned buffer. `fill(0)` still clears that copy, but it is not freed through `ZeroAlloc`.
+
+So keep secrets in scope only as long as you need them, don't cache, log or serialize them, and call `fill(0)` on secret bytes when you are done. [Handling secrets](./docs/EXAMPLES.md#handling-secrets) lists which values are secret.
 
 ## Documentation & References
 We build on the work of leading cryptography projects. For in-depth algorithm details and implementation notes, please refer to:
@@ -45,7 +52,7 @@ We build on the work of leading cryptography projects. For in-depth algorithm de
 - [Rust Crypto](https://github.com/RustCrypto)
 
 ## Usage Examples
-See practical usage and code samples in our [Examples](./docs/EXAMPLES.md). Release notes are in the [Changelog](./CHANGELOG.md), and upgrade steps from 1.x are in the [2.0 migration guide](./docs/MIGRATING-2.0.md).
+See practical usage and code samples in our [Examples](./docs/EXAMPLES.md). Release notes are in the [Changelog](./CHANGELOG.md), and upgrade steps are in the [3.0 migration guide](./docs/MIGRATING-3.0.md) (from 2.x) and the [2.0 migration guide](./docs/MIGRATING-2.0.md) (from 1.x).
 
 ## Benchmarks
 A [tinybench](https://github.com/tinylibs/tinybench) suite covering every algorithm lives in [`benchmarks/`](./benchmarks/README.md). Build the native addon with `npm run build:rust`, then run it with `npm run bench`. CI runs it on every push to `main` and publishes the results with the workflow run.

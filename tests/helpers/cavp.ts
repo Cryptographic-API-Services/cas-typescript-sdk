@@ -8,14 +8,11 @@ export type CavpRecord = {
   section: Record<string, string>;
 };
 
-export function hexToBytes(hex: string): number[] {
-  if (!hex) {
-    return [];
-  }
-  return Array.from(Buffer.from(hex, "hex"));
+export function hexToBytes(hex: string): Buffer {
+  return Buffer.from(hex ?? "", "hex");
 }
 
-export function bytesToHex(bytes: ArrayLike<number>): string {
+export function bytesToHex(bytes: Uint8Array): string {
   return Buffer.from(bytes).toString("hex");
 }
 

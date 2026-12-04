@@ -19,7 +19,7 @@ export const passwordHasherBenchmarks = defineSuite({
   name: "PasswordHasherBenchmarks",
   categories: [Categories.PasswordHashing],
   setup: () => {
-    const passwordBytes = Array.from(Buffer.from(PASSWORD, "utf8"));
+    const passwordBytes = Buffer.from(PASSWORD, "utf8");
     return {
       passwordBytes,
       argon2Hash: argon2.hashPassword(PASSWORD),

@@ -65,7 +65,7 @@ test.describe("Wycheproof AES-GCM vectors", () => {
             const aad = hexToBytes(vector.aad);
             expectInvalidNonce(() => cipher.encrypt(key, iv, hexToBytes(vector.msg), aad), label);
             expectInvalidNonce(
-              () => cipher.decrypt(key, iv, [...hexToBytes(vector.ct), ...hexToBytes(vector.tag)], aad),
+              () => cipher.decrypt(key, iv, Buffer.concat([hexToBytes(vector.ct), hexToBytes(vector.tag)]), aad),
               label,
             );
           }

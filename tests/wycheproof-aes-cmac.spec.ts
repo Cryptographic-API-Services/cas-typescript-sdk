@@ -2,8 +2,8 @@ import { expect, test } from "@playwright/test";
 import { CasErrorCode, CmacWrapper, isCasError } from "../src-ts/index";
 import { MacTestGroup, bytesToHex, hexToBytes, loadWycheproof } from "./helpers/wycheproof";
 
-type Sign = (key: number[], message: number[]) => number[];
-type Verify = (key: number[], message: number[], tag: number[]) => boolean;
+type Sign = (key: Uint8Array, message: Uint8Array) => Uint8Array;
+type Verify = (key: Uint8Array, message: Uint8Array, tag: Uint8Array) => boolean;
 
 const cmac = new CmacWrapper();
 const byKeySize: Record<number, { sign: Sign; verify: Verify }> = {

@@ -35,10 +35,10 @@ export class AESWrapper {
      * @param plaintext
      * @param aad optional additional authenticated data: not encrypted or stored in the
      * output, but the same bytes must be passed to aes128Open. Omitting it is the same as empty AAD.
-     * @returns Array<number>
+     * @returns Buffer
      */
 
-    public aes128Seal(aesKey: Array<number>, plaintext: Array<number>, aad?: Array<number>): Array<number> {
+    public aes128Seal(aesKey: Uint8Array, plaintext: Uint8Array, aad?: Uint8Array): Buffer {
         return aes128Seal(aesKey, plaintext, aad);
     }
 
@@ -50,10 +50,10 @@ export class AESWrapper {
      * @param aesKey the key passed to aes128Seal
      * @param sealed output of aes128Seal
      * @param aad the AAD passed to aes128Seal, if any
-     * @returns Array<number>
+     * @returns Buffer
      */
 
-    public aes128Open(aesKey: Array<number>, sealed: Array<number>, aad?: Array<number>): Array<number> {
+    public aes128Open(aesKey: Uint8Array, sealed: Uint8Array, aad?: Uint8Array): Buffer {
         return aes128Open(aesKey, sealed, aad);
     }
 
@@ -68,10 +68,10 @@ export class AESWrapper {
      * @param plaintext
      * @param aad optional additional authenticated data: not encrypted or stored in the
      * output, but the same bytes must be passed to aes256Open. Omitting it is the same as empty AAD.
-     * @returns Array<number>
+     * @returns Buffer
      */
 
-    public aes256Seal(aesKey: Array<number>, plaintext: Array<number>, aad?: Array<number>): Array<number> {
+    public aes256Seal(aesKey: Uint8Array, plaintext: Uint8Array, aad?: Uint8Array): Buffer {
         return aes256Seal(aesKey, plaintext, aad);
     }
 
@@ -83,10 +83,10 @@ export class AESWrapper {
      * @param aesKey the key passed to aes256Seal
      * @param sealed output of aes256Seal
      * @param aad the AAD passed to aes256Seal, if any
-     * @returns Array<number>
+     * @returns Buffer
      */
 
-    public aes256Open(aesKey: Array<number>, sealed: Array<number>, aad?: Array<number>): Array<number> {
+    public aes256Open(aesKey: Uint8Array, sealed: Uint8Array, aad?: Uint8Array): Buffer {
         return aes256Open(aesKey, sealed, aad);
     }
 
@@ -95,7 +95,7 @@ export class AESWrapper {
      * @returns returns a 128 bit AES key
      */
     
-    public aes128Key(): Array<number> {
+    public aes128Key(): Buffer {
         return aes128Key();
     }
 
@@ -104,16 +104,16 @@ export class AESWrapper {
      * @returns returns a 256 bit AES key
      */
     
-    public aes256Key(): Array<number> {
+    public aes256Key(): Buffer {
         return aes256Key();
     }
 
     /**
      * Generates an 96 bit AES nonce
-     * @returns Array<number>
+     * @returns Buffer
      */
     
-    public generateAESNonce(): Array<number> {
+    public generateAESNonce(): Buffer {
         return aesNonce();
     }
 
@@ -124,10 +124,10 @@ export class AESWrapper {
      * @param aesKey 
      * @param nonce 
      * @param plaintext 
-     * @returns Array<number>
+     * @returns Buffer
      */
     
-    public aes128Encrypt(aesKey: Array<number>, nonce: Array<number>, plaintext: Array<number>): Array<number> {
+    public aes128Encrypt(aesKey: Uint8Array, nonce: Uint8Array, plaintext: Uint8Array): Buffer {
         return aes128Encrypt(aesKey, nonce, plaintext);
     }
 
@@ -136,10 +136,10 @@ export class AESWrapper {
      * @param aesKey 
      * @param nonce 
      * @param ciphertext 
-     * @returns Array<number>
+     * @returns Buffer
      */
     
-    public aes128Decrypt(aesKey: Array<number>, nonce: Array<number>, ciphertext: Array<number>): Array<number> {
+    public aes128Decrypt(aesKey: Uint8Array, nonce: Uint8Array, ciphertext: Uint8Array): Buffer {
         return aes128Decrypt(aesKey, nonce, ciphertext);
     }
 
@@ -153,7 +153,7 @@ export class AESWrapper {
      * @returns 
      */
     
-    public aes256Encrypt(aesKey: Array<number>, nonce: Array<number>, plaintext: Array<number>): Array<number> {
+    public aes256Encrypt(aesKey: Uint8Array, nonce: Uint8Array, plaintext: Uint8Array): Buffer {
         return aes256Encrypt(aesKey, nonce, plaintext);
     }
 
@@ -165,7 +165,7 @@ export class AESWrapper {
      * @returns 
      */
     
-    public aes256Decrypt(aesKey: Array<number>, nonce: Array<number>, ciphertext: Array<number>): Array<number> {
+    public aes256Decrypt(aesKey: Uint8Array, nonce: Uint8Array, ciphertext: Uint8Array): Buffer {
         return aes256Decrypt(aesKey, nonce, ciphertext);
     }
 
@@ -182,10 +182,10 @@ export class AESWrapper {
      * @param nonce 12 byte nonce, used for this message only
      * @param plaintext
      * @param aad additional authenticated data
-     * @returns Array<number>
+     * @returns Buffer
      */
 
-    public aes128EncryptWithAad(aesKey: Array<number>, nonce: Array<number>, plaintext: Array<number>, aad: Array<number>): Array<number> {
+    public aes128EncryptWithAad(aesKey: Uint8Array, nonce: Uint8Array, plaintext: Uint8Array, aad: Uint8Array): Buffer {
         return aes128EncryptWithAad(aesKey, nonce, plaintext, aad);
     }
 
@@ -196,10 +196,10 @@ export class AESWrapper {
      * @param nonce the nonce passed to aes128EncryptWithAad
      * @param ciphertext
      * @param aad the AAD passed to aes128EncryptWithAad
-     * @returns Array<number>
+     * @returns Buffer
      */
 
-    public aes128DecryptWithAad(aesKey: Array<number>, nonce: Array<number>, ciphertext: Array<number>, aad: Array<number>): Array<number> {
+    public aes128DecryptWithAad(aesKey: Uint8Array, nonce: Uint8Array, ciphertext: Uint8Array, aad: Uint8Array): Buffer {
         return aes128DecryptWithAad(aesKey, nonce, ciphertext, aad);
     }
 
@@ -216,10 +216,10 @@ export class AESWrapper {
      * @param nonce 12 byte nonce, used for this message only
      * @param plaintext
      * @param aad additional authenticated data
-     * @returns Array<number>
+     * @returns Buffer
      */
 
-    public aes256EncryptWithAad(aesKey: Array<number>, nonce: Array<number>, plaintext: Array<number>, aad: Array<number>): Array<number> {
+    public aes256EncryptWithAad(aesKey: Uint8Array, nonce: Uint8Array, plaintext: Uint8Array, aad: Uint8Array): Buffer {
         return aes256EncryptWithAad(aesKey, nonce, plaintext, aad);
     }
 
@@ -230,10 +230,10 @@ export class AESWrapper {
      * @param nonce the nonce passed to aes256EncryptWithAad
      * @param ciphertext
      * @param aad the AAD passed to aes256EncryptWithAad
-     * @returns Array<number>
+     * @returns Buffer
      */
 
-    public aes256DecryptWithAad(aesKey: Array<number>, nonce: Array<number>, ciphertext: Array<number>, aad: Array<number>): Array<number> {
+    public aes256DecryptWithAad(aesKey: Uint8Array, nonce: Uint8Array, ciphertext: Uint8Array, aad: Uint8Array): Buffer {
         return aes256DecryptWithAad(aesKey, nonce, ciphertext, aad);
     }
 
@@ -247,10 +247,10 @@ export class AESWrapper {
      * @param sharedSecret Output of X25519Wrapper.generateSharedSecret.
      * @param publicKeyA One party's 32 byte X25519 public key.
      * @param publicKeyB The other party's 32 byte X25519 public key.
-     * @returns Array<number>
+     * @returns Buffer
      */
     
-    public aes256KeyNonceX25519DiffieHellman(sharedSecret: Array<number>, publicKeyA: Array<number>, publicKeyB: Array<number>): number[] {
+    public aes256KeyNonceX25519DiffieHellman(sharedSecret: Uint8Array, publicKeyA: Uint8Array, publicKeyB: Uint8Array): Buffer {
          return aes256KeyFromX25519SharedSecret(sharedSecret, publicKeyA, publicKeyB);
     }
 
@@ -264,30 +264,30 @@ export class AESWrapper {
      * @param sharedSecret Output of X25519Wrapper.generateSharedSecret.
      * @param publicKeyA One party's 32 byte X25519 public key.
      * @param publicKeyB The other party's 32 byte X25519 public key.
-     * @returns Array<number>
+     * @returns Buffer
      */
     
-    public aes128KeyNonceX25519DiffieHellman(sharedSecret: Array<number>, publicKeyA: Array<number>, publicKeyB: Array<number>): number[] {
+    public aes128KeyNonceX25519DiffieHellman(sharedSecret: Uint8Array, publicKeyA: Uint8Array, publicKeyB: Uint8Array): Buffer {
         return aes128KeyFromX25519SharedSecret(sharedSecret, publicKeyA, publicKeyB);
    }
 
     /**
      * Validates a caller-supplied 16 byte AES-128 key. Throws if the length is wrong.
      * @param key
-     * @returns Array<number>
+     * @returns Buffer
      */
 
-    public aes128KeyFromBytes(key: Array<number>): Array<number> {
+    public aes128KeyFromBytes(key: Uint8Array): Buffer {
         return aes128KeyFromVec(key);
     }
 
     /**
      * Validates a caller-supplied 32 byte AES-256 key. Throws if the length is wrong.
      * @param key
-     * @returns Array<number>
+     * @returns Buffer
      */
 
-    public aes256KeyFromBytes(key: Array<number>): Array<number> {
+    public aes256KeyFromBytes(key: Uint8Array): Buffer {
         return aes256KeyFromVec(key);
     }
 }

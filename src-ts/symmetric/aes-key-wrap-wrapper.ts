@@ -28,19 +28,19 @@ export class AesKeyWrapWrapper {
 
     /**
      * Generates a random 16 byte AES-128 key-encryption key (KEK).
-     * @returns Array<number>
+     * @returns Buffer
      */
 
-    public aes128GenerateKek(): Array<number> {
+    public aes128GenerateKek(): Buffer {
         return aes128KwGenerateKek();
     }
 
     /**
      * Generates a random 32 byte AES-256 key-encryption key (KEK).
-     * @returns Array<number>
+     * @returns Buffer
      */
 
-    public aes256GenerateKek(): Array<number> {
+    public aes256GenerateKek(): Buffer {
         return aes256KwGenerateKek();
     }
 
@@ -51,7 +51,7 @@ export class AesKeyWrapWrapper {
      * @returns The wrapped key, 8 bytes longer than `keyToWrap`.
      */
 
-    public aes128WrapKey(kek: Array<number>, keyToWrap: Array<number>): Array<number> {
+    public aes128WrapKey(kek: Uint8Array, keyToWrap: Uint8Array): Buffer {
         this.requireBytes(kek, "kek");
         this.requireBytes(keyToWrap, "keyToWrap");
         return aes128KwWrapKey(kek, keyToWrap);
@@ -64,7 +64,7 @@ export class AesKeyWrapWrapper {
      * @returns The original key material.
      */
 
-    public aes128UnwrapKey(kek: Array<number>, wrappedKey: Array<number>): Array<number> {
+    public aes128UnwrapKey(kek: Uint8Array, wrappedKey: Uint8Array): Buffer {
         this.requireBytes(kek, "kek");
         this.requireBytes(wrappedKey, "wrappedKey");
         return aes128KwUnwrapKey(kek, wrappedKey);
@@ -77,7 +77,7 @@ export class AesKeyWrapWrapper {
      * @returns The wrapped key, a multiple of 8 bytes.
      */
 
-    public aes128WrapKeyWithPadding(kek: Array<number>, keyToWrap: Array<number>): Array<number> {
+    public aes128WrapKeyWithPadding(kek: Uint8Array, keyToWrap: Uint8Array): Buffer {
         this.requireBytes(kek, "kek");
         this.requireBytes(keyToWrap, "keyToWrap");
         return aes128KwWrapKeyWithPadding(kek, keyToWrap);
@@ -90,7 +90,7 @@ export class AesKeyWrapWrapper {
      * @returns The original key material.
      */
 
-    public aes128UnwrapKeyWithPadding(kek: Array<number>, wrappedKey: Array<number>): Array<number> {
+    public aes128UnwrapKeyWithPadding(kek: Uint8Array, wrappedKey: Uint8Array): Buffer {
         this.requireBytes(kek, "kek");
         this.requireBytes(wrappedKey, "wrappedKey");
         return aes128KwUnwrapKeyWithPadding(kek, wrappedKey);
@@ -103,7 +103,7 @@ export class AesKeyWrapWrapper {
      * @returns The wrapped key, 8 bytes longer than `keyToWrap`.
      */
 
-    public aes256WrapKey(kek: Array<number>, keyToWrap: Array<number>): Array<number> {
+    public aes256WrapKey(kek: Uint8Array, keyToWrap: Uint8Array): Buffer {
         this.requireBytes(kek, "kek");
         this.requireBytes(keyToWrap, "keyToWrap");
         return aes256KwWrapKey(kek, keyToWrap);
@@ -116,7 +116,7 @@ export class AesKeyWrapWrapper {
      * @returns The original key material.
      */
 
-    public aes256UnwrapKey(kek: Array<number>, wrappedKey: Array<number>): Array<number> {
+    public aes256UnwrapKey(kek: Uint8Array, wrappedKey: Uint8Array): Buffer {
         this.requireBytes(kek, "kek");
         this.requireBytes(wrappedKey, "wrappedKey");
         return aes256KwUnwrapKey(kek, wrappedKey);
@@ -129,7 +129,7 @@ export class AesKeyWrapWrapper {
      * @returns The wrapped key, a multiple of 8 bytes.
      */
 
-    public aes256WrapKeyWithPadding(kek: Array<number>, keyToWrap: Array<number>): Array<number> {
+    public aes256WrapKeyWithPadding(kek: Uint8Array, keyToWrap: Uint8Array): Buffer {
         this.requireBytes(kek, "kek");
         this.requireBytes(keyToWrap, "keyToWrap");
         return aes256KwWrapKeyWithPadding(kek, keyToWrap);
@@ -142,14 +142,14 @@ export class AesKeyWrapWrapper {
      * @returns The original key material.
      */
 
-    public aes256UnwrapKeyWithPadding(kek: Array<number>, wrappedKey: Array<number>): Array<number> {
+    public aes256UnwrapKeyWithPadding(kek: Uint8Array, wrappedKey: Uint8Array): Buffer {
         this.requireBytes(kek, "kek");
         this.requireBytes(wrappedKey, "wrappedKey");
         return aes256KwUnwrapKeyWithPadding(kek, wrappedKey);
     }
 
-    private requireBytes(value: Array<number>, name: string): void {
-        if (!Array.isArray(value)) {
+    private requireBytes(value: Uint8Array, name: string): void {
+        if (!(value instanceof Uint8Array)) {
             throw new Error(`AES key wrap ${name} must be a byte array`);
         }
     }

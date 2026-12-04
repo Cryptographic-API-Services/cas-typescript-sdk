@@ -20,10 +20,10 @@ export class AsconWrapper {
    * @param plaintext
    * @param aad optional additional authenticated data: not encrypted or stored in the
    * output, but the same bytes must be passed to ascon128Open. Omitting it is the same as empty AAD.
-   * @returns Array<number>
+   * @returns Buffer
    */
 
-  ascon128Seal(key: Array<number>, plaintext: Array<number>, aad?: Array<number>): Array<number> {
+  ascon128Seal(key: Uint8Array, plaintext: Uint8Array, aad?: Uint8Array): Buffer {
     return ascon128Seal(key, plaintext, aad);
   }
 
@@ -35,28 +35,28 @@ export class AsconWrapper {
    * @param key the key passed to ascon128Seal
    * @param sealed output of ascon128Seal
    * @param aad the AAD passed to ascon128Seal, if any
-   * @returns Array<number>
+   * @returns Buffer
    */
 
-  ascon128Open(key: Array<number>, sealed: Array<number>, aad?: Array<number>): Array<number> {
+  ascon128Open(key: Uint8Array, sealed: Uint8Array, aad?: Uint8Array): Buffer {
     return ascon128Open(key, sealed, aad);
   }
 
   /**
    * Generates an Ascon 128 key
-   * @returns Array<number>
+   * @returns Buffer
    */
   
-  ascon128Key(): Array<number> {
+  ascon128Key(): Buffer {
     return ascon128KeyGenerate();
   }
 
   /**
    * Generates and Ascon 128 nonce.
-   * @returns Array<number>
+   * @returns Buffer
    */
   
-  ascon128Nonce(): Array<number> {
+  ascon128Nonce(): Buffer {
     return ascon128NonceGenerate();
   }
 
@@ -70,10 +70,10 @@ export class AsconWrapper {
    */
   
   ascon128Encrypt(
-    key: Array<number>,
-    nonce: Array<number>,
-    plaintext: Array<number>,
-  ): Array<number> {
+    key: Uint8Array,
+    nonce: Uint8Array,
+    plaintext: Uint8Array,
+  ): Buffer {
     if (!key || key.length === 0) {
       throw new Error("Key is required");
     }
@@ -91,14 +91,14 @@ export class AsconWrapper {
    * @param key 
    * @param nonce 
    * @param ciphertext 
-   * @returns Array<number>
+   * @returns Buffer
    */
   
   ascon128Decrypt(
-    key: Array<number>,
-    nonce: Array<number>,
-    ciphertext: Array<number>,
-  ): Array<number> {
+    key: Uint8Array,
+    nonce: Uint8Array,
+    ciphertext: Uint8Array,
+  ): Buffer {
     if (!key || key.length === 0) {
       throw new Error("Key is required");
     }
@@ -124,10 +124,10 @@ export class AsconWrapper {
    * @param nonce 16 byte nonce, used for this message only
    * @param plaintext
    * @param aad additional authenticated data
-   * @returns Array<number>
+   * @returns Buffer
    */
 
-  ascon128EncryptWithAad(key: Array<number>, nonce: Array<number>, plaintext: Array<number>, aad: Array<number>): Array<number> {
+  ascon128EncryptWithAad(key: Uint8Array, nonce: Uint8Array, plaintext: Uint8Array, aad: Uint8Array): Buffer {
     return ascon128EncryptWithAad(key, nonce, plaintext, aad);
   }
 
@@ -138,10 +138,10 @@ export class AsconWrapper {
    * @param nonce the nonce passed to ascon128EncryptWithAad
    * @param ciphertext
    * @param aad the AAD passed to ascon128EncryptWithAad
-   * @returns Array<number>
+   * @returns Buffer
    */
 
-  ascon128DecryptWithAad(key: Array<number>, nonce: Array<number>, ciphertext: Array<number>, aad: Array<number>): Array<number> {
+  ascon128DecryptWithAad(key: Uint8Array, nonce: Uint8Array, ciphertext: Uint8Array, aad: Uint8Array): Buffer {
     return ascon128DecryptWithAad(key, nonce, ciphertext, aad);
   }
 }

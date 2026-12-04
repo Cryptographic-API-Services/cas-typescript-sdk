@@ -26,7 +26,7 @@ export class MlKem1024Wrapper {
      * @returns CASMlKemEncapResult
      */
 
-    public encapsulate(publicKey: Array<number>): CASMlKemEncapResult {
+    public encapsulate(publicKey: Uint8Array): CASMlKemEncapResult {
         return mlKem1024Encapsulate(publicKey);
     }
 
@@ -34,10 +34,10 @@ export class MlKem1024Wrapper {
      * Decapsulates a ciphertext with the secret key, recovering the 32 byte shared secret.
      * @param secretKey
      * @param ciphertext
-     * @returns Array<number>
+     * @returns Buffer
      */
 
-    public decapsulate(secretKey: Array<number>, ciphertext: Array<number>): Array<number> {
+    public decapsulate(secretKey: Uint8Array, ciphertext: Uint8Array): Buffer {
         return mlKem1024Decapsulate(secretKey, ciphertext);
     }
 }

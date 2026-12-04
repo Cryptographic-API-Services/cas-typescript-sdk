@@ -23,7 +23,7 @@ export class Ed25519Wrapper {
    * @returns The signature
    */
   
-  public signBytes(privateKey: number[], message: number[]): number[] {
+  public signBytes(privateKey: Uint8Array, message: Uint8Array): Buffer {
     return signEd25519(privateKey, message);
   }
 
@@ -35,7 +35,7 @@ export class Ed25519Wrapper {
    * @returns True if the signature is valid, false otherwise
    */
   
-  public verifyBytes(publicKey: number[], message: number[], signature: number[]): boolean {
+  public verifyBytes(publicKey: Uint8Array, message: Uint8Array, signature: Uint8Array): boolean {
     return verifyEd25519(publicKey, message, signature);
   }
 
@@ -48,7 +48,7 @@ export class Ed25519Wrapper {
    * @returns True if the signature is valid, false otherwise
    */
 
-  public verifyWithKeyPairBytes(keyPair: number[], message: number[], signature: number[]): boolean {
+  public verifyWithKeyPairBytes(keyPair: Uint8Array, message: Uint8Array, signature: Uint8Array): boolean {
     return verifyEd25519WithKeyPair(keyPair, message, signature);
   }
 }

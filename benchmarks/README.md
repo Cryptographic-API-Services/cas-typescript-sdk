@@ -1,6 +1,6 @@
 # cas-typescript-sdk benchmarks
 
-[tinybench](https://github.com/tinylibs/tinybench) suite for the SDK's public API. Each benchmark calls a wrapper the way an application would: the suites import `cas-typescript-sdk`, which resolves to this package's own compiled `lib/`, so the numbers include converting `Array<number>` inputs and outputs across the N-API boundary as well as the Rust cryptography.
+[tinybench](https://github.com/tinylibs/tinybench) suite for the SDK's public API. Each benchmark calls a wrapper the way an application would: the suites import `cas-typescript-sdk`, which resolves to this package's own compiled `lib/`, so the numbers include passing `Uint8Array` inputs and `Buffer` outputs across the N-API boundary as well as the Rust cryptography.
 
 | Suite | What it measures |
 | --- | --- |

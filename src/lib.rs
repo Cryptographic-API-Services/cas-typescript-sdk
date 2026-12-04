@@ -60,6 +60,17 @@ pub(crate) fn map_cas_err<T>(result: cas_lib::error::CasResult<T>) -> Result<T> 
     result.map_err(|e| napi::Error::new(ErrorCode::from(&e), e.to_string()))
 }
 
+/// [`map_cas_err`] for the FFI functions that return bytes.
+///
+/// Bytes leave Rust as a [`Buffer`](napi::bindgen_prelude::Buffer), never as a
+/// JS `Array<number>`: napi-rs hands the `Vec<u8>` to JS as an external buffer
+/// (no copy onto the V8 heap), and its finalizer frees the `Vec` through
+/// [`ZeroAlloc`], so a returned key is zeroed once JS garbage-collects it. The
+/// buffer is never moved by the GC, so `buf.fill(0)` in JS really clears it.
+pub(crate) fn map_cas_bytes(result: cas_lib::error::CasResult<Vec<u8>>) -> Result<napi::bindgen_prelude::Buffer> {
+    map_cas_err(result).map(Into::into)
+}
+
 #[cfg(test)]
 mod error_code_tests {
     use super::ErrorCode;
@@ -112,6 +123,20 @@ mod error_code_tests {
         }
     }
 
+    /// The Buffer handed to JS must own the Rust allocation (no copy), so the
+    /// bytes are freed, and zeroed by `ZeroAlloc`, through Rust when JS drops it.
+    #[test]
+    fn map_cas_bytes_hands_over_the_rust_allocation() {
+        let bytes = vec![7u8; 32];
+        let ptr = bytes.as_ptr();
+        let buffer = super::map_cas_bytes(Ok(bytes)).unwrap();
+        assert_eq!(ptr, buffer.as_ptr());
+        assert_eq!([7u8; 32], buffer[..]);
+
+        let err = super::map_cas_bytes(Err(CasError::InvalidKey)).err().unwrap();
+        assert_eq!("CAS_INVALID_KEY", err.status.as_ref());
+    }
+
     #[test]
     fn map_cas_err_keeps_the_display_message() {
         let err = super::map_cas_err::<()>(Err(CasError::DecryptionFailed)).unwrap_err();
@@ -127,7 +152,7 @@ mod error_code_tests {
 pub(crate) mod test_util {
     /// A fresh random 32-character password (hex of 16 CSPRNG bytes).
     pub fn random_password() -> String {
-        crate::symmetric::aes::aes128_key()
+        crate::symmetric::aes::aes128_key().to_vec()
             .iter()
             .map(|byte| format!("{:02x}", byte))
             .collect()
@@ -137,7 +162,7 @@ pub(crate) mod test_util {
     pub fn random_bytes(len: usize) -> Vec<u8> {
         let mut bytes = Vec::with_capacity(len + 32);
         while bytes.len() < len {
-            bytes.extend(crate::symmetric::aes::aes256_key());
+            bytes.extend(crate::symmetric::aes::aes256_key().to_vec());
         }
         bytes.truncate(len);
         bytes

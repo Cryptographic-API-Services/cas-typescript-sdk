@@ -11,7 +11,7 @@ import {
   ZTSDWrapper,
 } from "../src-ts/index";
 
-const toBytes = (text: string): Array<number> => Array.from(new TextEncoder().encode(text));
+const toBytes = (text: string): Uint8Array => new TextEncoder().encode(text);
 
 function expectCasError(fn: () => unknown, code: CasErrorCode, message: string): void {
   let caught: unknown;
@@ -31,7 +31,7 @@ test.describe("Typed CasError codes", () => {
   test("wrong key length throws CAS_INVALID_KEY", () => {
     const aes = new AESWrapper();
     expectCasError(
-      () => aes.aes128Encrypt([1, 2, 3, 4, 5], aes.generateAESNonce(), toBytes("data")),
+      () => aes.aes128Encrypt(Uint8Array.of(1, 2, 3, 4, 5), aes.generateAESNonce(), toBytes("data")),
       CasErrorCode.InvalidKey,
       "invalid key: wrong length or could not be parsed",
     );
@@ -40,7 +40,7 @@ test.describe("Typed CasError codes", () => {
   test("wrong nonce length throws CAS_INVALID_NONCE", () => {
     const aes = new AESWrapper();
     expectCasError(
-      () => aes.aes128Encrypt(aes.aes128Key(), [1, 2, 3], toBytes("data")),
+      () => aes.aes128Encrypt(aes.aes128Key(), Uint8Array.of(1, 2, 3), toBytes("data")),
       CasErrorCode.InvalidNonce,
       "invalid nonce: wrong length",
     );
@@ -50,7 +50,7 @@ test.describe("Typed CasError codes", () => {
     const ed25519 = new Ed25519Wrapper();
     const keyPair = ed25519.getKeyPair();
     expectCasError(
-      () => ed25519.verifyBytes(keyPair.publicKey, toBytes("message"), [1, 2, 3]),
+      () => ed25519.verifyBytes(keyPair.publicKey, toBytes("message"), Uint8Array.of(1, 2, 3)),
       CasErrorCode.InvalidSignature,
       "invalid signature: wrong length or could not be parsed",
     );
@@ -60,7 +60,7 @@ test.describe("Typed CasError codes", () => {
     const mlKem = new MlKem1024Wrapper();
     const keyPair = mlKem.generateKeyPair();
     expectCasError(
-      () => mlKem.decapsulate(keyPair.secretKey, new Array(10).fill(0)),
+      () => mlKem.decapsulate(keyPair.secretKey, Buffer.alloc(10, 0)),
       CasErrorCode.InvalidInput,
       "invalid input: could not be decoded",
     );
@@ -106,7 +106,7 @@ test.describe("Typed CasError codes", () => {
 
   test("corrupt zstd data throws CAS_COMPRESSION_FAILED", () => {
     expectCasError(
-      () => new ZTSDWrapper().decompress([1, 2, 3, 4, 5, 6, 7, 8]),
+      () => new ZTSDWrapper().decompress(Uint8Array.of(1, 2, 3, 4, 5, 6, 7, 8)),
       CasErrorCode.CompressionFailed,
       "compression or decompression failed",
     );
@@ -114,7 +114,7 @@ test.describe("Typed CasError codes", () => {
 
   test("zstd output over the limit throws CAS_DECOMPRESSION_LIMIT_EXCEEDED", () => {
     const zstd = new ZTSDWrapper();
-    const compressed = zstd.compress(new Array(1024).fill(0), 3);
+    const compressed = zstd.compress(Buffer.alloc(1024, 0), 3);
     expectCasError(
       () => zstd.decompress(compressed, 1023),
       CasErrorCode.DecompressionLimitExceeded,
@@ -125,7 +125,7 @@ test.describe("Typed CasError codes", () => {
   test("isCasError rejects wrapper validation errors, other codes and non-errors", () => {
     let validationError: unknown;
     try {
-      new ZTSDWrapper().decompress([]);
+      new ZTSDWrapper().decompress(new Uint8Array(0));
     } catch (err) {
       validationError = err;
     }
@@ -135,7 +135,7 @@ test.describe("Typed CasError codes", () => {
     let decryptionError: unknown;
     const aes = new AESWrapper();
     try {
-      aes.aes128Decrypt(aes.aes128Key(), aes.generateAESNonce(), new Array(32).fill(0));
+      aes.aes128Decrypt(aes.aes128Key(), aes.generateAESNonce(), Buffer.alloc(32, 0));
     } catch (err) {
       decryptionError = err;
     }
