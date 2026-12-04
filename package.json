@@ -50,7 +50,7 @@
     "@playwright/test": "1.65.1",
     "@types/node": "26.6.6",
     "rimraf": "6.1.4",
-    "tinybench": "6.2.3",
+    "tinybench": "6.2.4",
     "typescript": "7.0.2"
   }
 }
