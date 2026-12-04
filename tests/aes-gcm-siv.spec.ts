@@ -10,7 +10,7 @@ test.describe("AES-GCM-SIV Tests", () => {
     const key = aes.aes128Key();
     const nonce = aes.generateNonce();
     const encoder = new TextEncoder();
-    const plaintext = Array.from(encoder.encode("WelcomeHome"));
+    const plaintext = encoder.encode("WelcomeHome");
     const ciphertext = aes.aes128Encrypt(key, nonce, plaintext);
     const decrypted = aes.aes128Decrypt(key, nonce, ciphertext);
     expect(areEqual(decrypted, plaintext)).toBe(true);
@@ -21,7 +21,7 @@ test.describe("AES-GCM-SIV Tests", () => {
     const key = aes.aes256Key();
     const nonce = aes.generateNonce();
     const encoder = new TextEncoder();
-    const plaintext = Array.from(encoder.encode("WelcomeHome"));
+    const plaintext = encoder.encode("WelcomeHome");
     const ciphertext = aes.aes256Encrypt(key, nonce, plaintext);
     const decrypted = aes.aes256Decrypt(key, nonce, ciphertext);
     expect(areEqual(decrypted, plaintext)).toBe(true);
@@ -32,7 +32,7 @@ test.describe("AES-GCM-SIV Tests", () => {
     const key = aes.aes256Key();
     const nonce = aes.generateNonce();
     const encoder = new TextEncoder();
-    const plaintext = Array.from(encoder.encode("WelcomeHome"));
+    const plaintext = encoder.encode("WelcomeHome");
     const ciphertext = aes.aes256Encrypt(key, nonce, plaintext);
     const wrongKey = aes.aes256Key();
     expect(() => aes.aes256Decrypt(wrongKey, nonce, ciphertext)).toThrow();
@@ -40,23 +40,23 @@ test.describe("AES-GCM-SIV Tests", () => {
 
   test("key from bytes validates length", () => {
     const aes = new AESGCMSIVWrapper();
-    expect(() => aes.aes128KeyFromBytes([1, 2, 3])).toThrow();
-    expect(() => aes.aes256KeyFromBytes([1, 2, 3])).toThrow();
-    expect(aes.aes128KeyFromBytes(new Array(16).fill(0)).length).toBe(16);
-    expect(aes.aes256KeyFromBytes(new Array(32).fill(0)).length).toBe(32);
+    expect(() => aes.aes128KeyFromBytes(Uint8Array.of(1, 2, 3))).toThrow();
+    expect(() => aes.aes256KeyFromBytes(Uint8Array.of(1, 2, 3))).toThrow();
+    expect(aes.aes128KeyFromBytes(Buffer.alloc(16, 0)).length).toBe(16);
+    expect(aes.aes256KeyFromBytes(Buffer.alloc(32, 0)).length).toBe(32);
   });
 
   test("key from bytes can encrypt and decrypt", () => {
     const aes = new AESGCMSIVWrapper();
     const encoder = new TextEncoder();
-    const plaintext = Array.from(encoder.encode("WelcomeHome"));
+    const plaintext = encoder.encode("WelcomeHome");
     const nonce = aes.generateNonce();
 
-    const key128 = aes.aes128KeyFromBytes(Array.from({ length: 16 }, (_, i) => i));
+    const key128 = aes.aes128KeyFromBytes(Buffer.from({ length: 16 }, (_, i) => i));
     const ciphertext128 = aes.aes128Encrypt(key128, nonce, plaintext);
     expect(areEqual(aes.aes128Decrypt(key128, nonce, ciphertext128), plaintext)).toBe(true);
 
-    const key256 = aes.aes256KeyFromBytes(Array.from({ length: 32 }, (_, i) => i));
+    const key256 = aes.aes256KeyFromBytes(Buffer.from({ length: 32 }, (_, i) => i));
     const ciphertext256 = aes.aes256Encrypt(key256, nonce, plaintext);
     expect(areEqual(aes.aes256Decrypt(key256, nonce, ciphertext256), plaintext)).toBe(true);
   });
@@ -72,7 +72,7 @@ test.describe("AES-GCM-SIV Tests", () => {
     const aes = new AESGCMSIVWrapper();
     const key = aes.aes256Key();
     const nonce = aes.generateNonce();
-    const plaintext = Array.from(new TextEncoder().encode("WelcomeHome"));
+    const plaintext = new TextEncoder().encode("WelcomeHome");
     const ciphertext = aes.aes256Encrypt(key, nonce, plaintext);
     expect(ciphertext.length).toBe(plaintext.length + 16);
   });
@@ -81,9 +81,9 @@ test.describe("AES-GCM-SIV Tests", () => {
     const aes = new AESGCMSIVWrapper();
     const key = aes.aes128Key();
     const nonce = aes.generateNonce();
-    const plaintext = Array.from(new TextEncoder().encode("WelcomeHome"));
+    const plaintext = new TextEncoder().encode("WelcomeHome");
     const ciphertext = aes.aes128Encrypt(key, nonce, plaintext);
-    const tampered = [...ciphertext];
+    const tampered = Buffer.from(ciphertext);
     tampered[0] ^= 0xff;
     expect(() => aes.aes128Decrypt(key, nonce, tampered)).toThrow();
   });
@@ -92,9 +92,9 @@ test.describe("AES-GCM-SIV Tests", () => {
     const aes = new AESGCMSIVWrapper();
     const key = aes.aes256Key();
     const nonce = aes.generateNonce();
-    const plaintext = Array.from(new TextEncoder().encode("WelcomeHome"));
+    const plaintext = new TextEncoder().encode("WelcomeHome");
     const ciphertext = aes.aes256Encrypt(key, nonce, plaintext);
-    const wrongNonce = [...nonce];
+    const wrongNonce = Buffer.from(nonce);
     wrongNonce[0] ^= 0xff;
     expect(() => aes.aes256Decrypt(key, wrongNonce, ciphertext)).toThrow();
   });
@@ -113,7 +113,7 @@ test.describe("AES-GCM-SIV Tests", () => {
     expect(areEqual(aliceKey, bobKey)).toBe(true);
 
     const nonce = aes.generateNonce();
-    const plaintext = Array.from(new TextEncoder().encode("WelcomeHome"));
+    const plaintext = new TextEncoder().encode("WelcomeHome");
     const ciphertext = aes.aes128Encrypt(aliceKey, nonce, plaintext);
     expect(areEqual(aes.aes128Decrypt(bobKey, nonce, ciphertext), plaintext)).toBe(true);
   });
@@ -132,7 +132,7 @@ test.describe("AES-GCM-SIV Tests", () => {
     expect(areEqual(aliceKey, bobKey)).toBe(true);
 
     const nonce = aes.generateNonce();
-    const plaintext = Array.from(new TextEncoder().encode("WelcomeHome"));
+    const plaintext = new TextEncoder().encode("WelcomeHome");
     const ciphertext = aes.aes256Encrypt(aliceKey, nonce, plaintext);
     expect(areEqual(aes.aes256Decrypt(bobKey, nonce, ciphertext), plaintext)).toBe(true);
   });
@@ -165,7 +165,7 @@ test.describe("AES-GCM-SIV Tests", () => {
     const sharedSecret = x25519.generateSharedSecret(alice.secretKey, bob.publicKey);
     const siv = new AESGCMSIVWrapper();
 
-    expect(() => siv.aes256KeyFromX25519SharedSecret(new Array(32).fill(0), alice.publicKey, bob.publicKey)).toThrow();
+    expect(() => siv.aes256KeyFromX25519SharedSecret(Buffer.alloc(32, 0), alice.publicKey, bob.publicKey)).toThrow();
     expect(() => siv.aes128KeyFromX25519SharedSecret(sharedSecret, alice.publicKey, bob.publicKey.slice(0, 31))).toThrow();
     expect(() => siv.aes128KeyFromX25519SharedSecret(sharedSecret.slice(0, 31), alice.publicKey, bob.publicKey)).toThrow();
   });

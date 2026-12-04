@@ -37,16 +37,40 @@ import {
 } from "cas-typescript-sdk";
 ```
 
-Binary data crosses the API as `Array<number>` (a byte array). The examples below use these helpers to convert text:
+Binary data goes in as a `Uint8Array` (a Node `Buffer` is one) and comes back as a `Buffer`. The examples below use these helpers to convert text:
 
 ```typescript
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
-const toBytes = (text: string): Array<number> => Array.from(encoder.encode(text));
-const toText = (bytes: Array<number>): string => decoder.decode(new Uint8Array(bytes));
+const toBytes = (text: string): Uint8Array => encoder.encode(text);
+const toText = (bytes: Uint8Array): string => decoder.decode(bytes);
 ```
 
-Keys, passwords and shared secrets you pass in or get back live on the V8 heap, where they can't be reliably wiped. See [Secret key material](../README.md#secret-key-material) in the README for how to handle them. Upgrading from 1.x? See the [2.0 migration guide](./MIGRATING-2.0.md).
+Wipe secret bytes with `fill(0)` once you are done with them; see [Handling secrets](#handling-secrets). Upgrading from 2.x? See the [3.0 migration guide](./MIGRATING-3.0.md). From 1.x? Read the [2.0 migration guide](./MIGRATING-2.0.md) first.
+
+## Handling secrets
+
+Every `Buffer` the SDK returns is backed by memory the native addon allocated, not a copy on the V8 heap. When it is garbage-collected, that memory is freed through the addon's zeroing allocator, and `fill(0)` overwrites the only copy, so wiping a key does what it says. Wipe these when you no longer need them:
+
+- symmetric keys and key-encryption keys, including keys returned by `aes*UnwrapKey*`;
+- private, secret and signing keys (Ed25519, X25519, HPKE, ML-KEM, ML-DSA, SLH-DSA);
+- shared secrets (X25519, ML-KEM) and derived keys (HKDF, PBKDF2, Argon2);
+- decrypted plaintext, if it is sensitive;
+- secrets you pass in, such as HMAC/CMAC keys, HKDF input key material and passwords given as bytes.
+
+Nonces, salts, public keys, ciphertexts, tags and signatures are not secret.
+
+```typescript
+const aes = new AESWrapper();
+const key = aes.aes256Key();
+const sealed = aes.aes256Seal(key, toBytes("This is my secret message"));
+const plaintext = aes.aes256Open(key, sealed);
+// ... use the key and plaintext ...
+key.fill(0);
+plaintext.fill(0);
+```
+
+Strings can't be wiped: RSA private keys (PEM) and the passwords passed to `hashPassword` / `verify` stay on the V8 heap until the garbage collector reuses the memory. If you build key material yourself, allocate it with `Buffer.alloc`: a `new Uint8Array(n)` of 64 bytes or less may be stored on the V8 heap, where the garbage collector can move it before you wipe it. See [Secret key material](../README.md#secret-key-material) in the README for what the native side does.
 
 ## Symmetric
 
@@ -193,7 +217,7 @@ const isValid: boolean = rsa.verify(keys.publicKey, message, signature);
 // Interoperates with Node's crypto module (and any other RS256 implementation)
 import { sign, verify } from "crypto";
 const nodeSignature = sign("sha256", Buffer.from(message), keys.privateKey);
-const nodeSignatureIsValid: boolean = rsa.verify(keys.publicKey, message, Array.from(nodeSignature));
+const nodeSignatureIsValid: boolean = rsa.verify(keys.publicKey, message, nodeSignature);
 const verifiedByNode: boolean = verify("sha256", Buffer.from(message), keys.publicKey, Buffer.from(signature));
 ```
 
@@ -212,7 +236,7 @@ const pssIsValid: boolean = rsaPss.verifyPss(pssKeys.publicKey, pssMessage, pssS
 import { constants, sign as nodeSign, verify as nodeVerify } from "crypto";
 const pssOptions = { padding: constants.RSA_PKCS1_PSS_PADDING, saltLength: 32 };
 const nodePssSignature = nodeSign("sha256", Buffer.from(pssMessage), { key: pssKeys.privateKey, ...pssOptions });
-const nodePssSignatureIsValid: boolean = rsaPss.verifyPss(pssKeys.publicKey, pssMessage, Array.from(nodePssSignature));
+const nodePssSignatureIsValid: boolean = rsaPss.verifyPss(pssKeys.publicKey, pssMessage, nodePssSignature);
 const pssVerifiedByNode: boolean = nodeVerify("sha256", Buffer.from(pssMessage), { key: pssKeys.publicKey, ...pssOptions }, Buffer.from(pssSignature));
 ```
 
@@ -234,11 +258,11 @@ const isValidWithKeyPair: boolean = ed25519.verifyWithKeyPairBytes(keyPair.priva
 
 `SHAWrapper` (SHA3-512 / SHA3-256), `SHA2Wrapper` (SHA-512 / SHA-256) and `Blake2Wrapper` (BLAKE2b-512 / BLAKE2s-256) share the same interface. `verify512` / `verify256` take the existing hash first, then the data to check.
 
-Empty input is valid: `[]`, `null` and `undefined` all hash as the empty message, which has a well-defined digest.
+Empty input is valid: an empty `Uint8Array`, `null` and `undefined` all hash as the empty message, which has a well-defined digest.
 
 ```typescript
-const emptyDigest = new SHA2Wrapper().hash256(null); // e3b0c442...b855, same as hash256([])
-const emptyMatches: boolean = new SHA2Wrapper().verify256(emptyDigest, []);
+const emptyDigest = new SHA2Wrapper().hash256(null); // e3b0c442...b855, same as hash256(new Uint8Array(0))
+const emptyMatches: boolean = new SHA2Wrapper().verify256(emptyDigest, new Uint8Array(0));
 ```
 
 ### SHA3
@@ -623,7 +647,7 @@ try {
 // A decompression bomb is reported with its own code
 const zstd = new ZTSDWrapper();
 try {
-  zstd.decompress(zstd.compress(new Array(1024).fill(0), 3), 512);
+  zstd.decompress(zstd.compress(Buffer.alloc(1024), 3), 512);
 } catch (err) {
   if (isCasError(err, CasErrorCode.DecompressionLimitExceeded)) {
     // output would exceed maxOutputSize

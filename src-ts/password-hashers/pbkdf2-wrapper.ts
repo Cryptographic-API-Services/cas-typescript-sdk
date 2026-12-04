@@ -18,7 +18,7 @@ export class Pbkdf2Wrapper {
      * @returns CASPbkdf2Result
      */
 
-    public derive(password: Array<number>, numberOfIterations: number): CASPbkdf2Result {
+    public derive(password: Uint8Array, numberOfIterations: number): CASPbkdf2Result {
         this.checkIterations(numberOfIterations);
         return pbkdf2Derive(password, numberOfIterations);
     }
@@ -29,10 +29,10 @@ export class Pbkdf2Wrapper {
      * @param password
      * @param numberOfIterations At least 600,000; fewer throws.
      * @param salt At least 16 bytes; a shorter salt throws.
-     * @returns Array<number>
+     * @returns Buffer
      */
 
-    public deriveWithSalt(password: Array<number>, numberOfIterations: number, salt: Array<number>): Array<number> {
+    public deriveWithSalt(password: Uint8Array, numberOfIterations: number, salt: Uint8Array): Buffer {
         this.checkIterations(numberOfIterations);
         if (!salt || salt.length < MIN_SALT_LENGTH) {
             throw new Error(`PBKDF2 requires a salt of at least ${MIN_SALT_LENGTH} bytes`);

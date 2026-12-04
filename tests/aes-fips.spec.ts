@@ -15,7 +15,7 @@ function usable(records: CavpRecord[]): CavpRecord[] {
   return records.filter((record) => record.section.IVlen === "96" && record.section.Taglen === "128");
 }
 
-function ctAndTag(record: CavpRecord): number[] {
+function ctAndTag(record: CavpRecord): Uint8Array {
   return hexToBytes(record.fields.CT + record.fields.Tag);
 }
 

@@ -7,9 +7,9 @@ test.describe("HMAC Tests", () => {
     const wrapper = new HmacWrapper();
     const key: string = "This is my array to hash";
     const encoder = new TextEncoder();
-    const keyBytes: Array<number> = Array.from(encoder.encode(key));
+    const keyBytes: Uint8Array = encoder.encode(key);
     const message: string = "This is my message";
-    const messageBytes = Array.from(encoder.encode(message));
+    const messageBytes = encoder.encode(message);
     const signature = wrapper.hmacSha2256SignBytes(keyBytes, messageBytes);
     const result = wrapper.hmacSha2256VerifyBytes(keyBytes, messageBytes, signature);
     expect(result).toBe(true);
@@ -17,24 +17,24 @@ test.describe("HMAC Tests", () => {
 });
 
 test.describe("HMAC empty message", () => {
-  const key = Array.from(new TextEncoder().encode("This is my HMAC key"));
-  const expected256 = Array.from(crypto.createHmac("sha256", Buffer.from(key)).update(Buffer.alloc(0)).digest());
-  const expected512 = Array.from(crypto.createHmac("sha512", Buffer.from(key)).update(Buffer.alloc(0)).digest());
+  const key = new TextEncoder().encode("This is my HMAC key");
+  const expected256 = Buffer.from(crypto.createHmac("sha256", Buffer.from(key)).update(Buffer.alloc(0)).digest());
+  const expected512 = Buffer.from(crypto.createHmac("sha512", Buffer.from(key)).update(Buffer.alloc(0)).digest());
 
   test("signs and verifies an empty or null message", () => {
     const wrapper = new HmacWrapper();
-    for (const message of [[], null, undefined]) {
+    for (const message of [new Uint8Array(0), null, undefined]) {
       expect(wrapper.hmacSha2256SignBytes(key, message)).toEqual(expected256);
       expect(wrapper.hmacSha2512SignBytes(key, message)).toEqual(expected512);
       expect(wrapper.hmacSha2256VerifyBytes(key, message, expected256)).toBe(true);
       expect(wrapper.hmacSha2512VerifyBytes(key, message, expected512)).toBe(true);
     }
-    expect(wrapper.hmacSha2256VerifyBytes(key, [0x61], expected256)).toBe(false);
+    expect(wrapper.hmacSha2256VerifyBytes(key, Uint8Array.of(0x61), expected256)).toBe(false);
   });
 });
 
 test.describe("HMAC-SHA384 and HMAC-SHA3 match node:crypto", () => {
-  const key = Array.from(new TextEncoder().encode("This is my HMAC key"));
+  const key = new TextEncoder().encode("This is my HMAC key");
   const wrapper = new HmacWrapper();
   const cases = [
     { algorithm: "sha384", length: 48, sign: wrapper.hmacSha2384SignBytes.bind(wrapper), verify: wrapper.hmacSha2384VerifyBytes.bind(wrapper) },
@@ -45,21 +45,21 @@ test.describe("HMAC-SHA384 and HMAC-SHA3 match node:crypto", () => {
 
   for (const mac of cases) {
     test(`HMAC-${mac.algorithm}`, () => {
-      const message = Array.from(new TextEncoder().encode("This is my message"));
-      const expected = Array.from(crypto.createHmac(mac.algorithm, Buffer.from(key)).update(Buffer.from(message)).digest());
-      const expectedEmpty = Array.from(crypto.createHmac(mac.algorithm, Buffer.from(key)).update(Buffer.alloc(0)).digest());
+      const message = new TextEncoder().encode("This is my message");
+      const expected = Buffer.from(crypto.createHmac(mac.algorithm, Buffer.from(key)).update(Buffer.from(message)).digest());
+      const expectedEmpty = Buffer.from(crypto.createHmac(mac.algorithm, Buffer.from(key)).update(Buffer.alloc(0)).digest());
       expect(expected.length).toBe(mac.length);
 
       expect(mac.sign(key, message)).toEqual(expected);
       expect(mac.verify(key, message, expected)).toBe(true);
-      expect(mac.verify(key, [0x61], expected)).toBe(false);
+      expect(mac.verify(key, Uint8Array.of(0x61), expected)).toBe(false);
       expect(mac.verify(key, message, expected.slice(0, mac.length - 1))).toBe(false);
-      for (const empty of [[], null, undefined]) {
+      for (const empty of [new Uint8Array(0), null, undefined]) {
         expect(mac.sign(key, empty)).toEqual(expectedEmpty);
         expect(mac.verify(key, empty, expectedEmpty)).toBe(true);
       }
-      expect(() => mac.sign([], message)).toThrow("Must provide an allocated key");
-      expect(() => mac.verify(key, message, [])).toThrow("Must provide an allocated signature");
+      expect(() => mac.sign(new Uint8Array(0), message)).toThrow("Must provide an allocated key");
+      expect(() => mac.verify(key, message, new Uint8Array(0))).toThrow("Must provide an allocated signature");
     });
   }
 });
@@ -67,15 +67,15 @@ test.describe("HMAC-SHA384 and HMAC-SHA3 match node:crypto", () => {
 test.describe("Deprecated HMAC-SHA2 method names", () => {
   test("forward to the hmacSha2256 / hmacSha2512 methods", () => {
     const wrapper = new HmacWrapper();
-    const key = Array.from(new TextEncoder().encode("This is my HMAC key"));
-    const message = Array.from(new TextEncoder().encode("This is my message"));
+    const key = new TextEncoder().encode("This is my HMAC key");
+    const message = new TextEncoder().encode("This is my message");
     const tag256 = wrapper.hmacSha2256SignBytes(key, message);
     const tag512 = wrapper.hmacSha2512SignBytes(key, message);
     expect(wrapper.hmacSignBytes(key, message)).toEqual(tag256);
     expect(wrapper.hmacVerifyBytes(key, message, tag256)).toBe(true);
     expect(wrapper.hmacSha512SignBytes(key, message)).toEqual(tag512);
     expect(wrapper.hmacSha512VerifyBytes(key, message, tag512)).toBe(true);
-    expect(() => wrapper.hmacSignBytes([], message)).toThrow("Must provide an allocated key");
-    expect(() => wrapper.hmacSha512VerifyBytes(key, message, [])).toThrow("Must provide an allocated signature");
+    expect(() => wrapper.hmacSignBytes(new Uint8Array(0), message)).toThrow("Must provide an allocated key");
+    expect(() => wrapper.hmacSha512VerifyBytes(key, message, new Uint8Array(0))).toThrow("Must provide an allocated signature");
   });
 });

@@ -57,9 +57,9 @@ export class Argon2Wrapper implements IPasswordHasherBase {
    * Generates a random 16 byte salt for deriveAes128KeyWithSalt and deriveAes256KeyWithSalt.
    * The salt is not secret: store it next to whatever the key protects and pass it back
    * with the same password to re-derive the same key.
-   * @returns Array<number>
+   * @returns Buffer
    */
-  public generateSalt(): Array<number> {
+  public generateSalt(): Buffer {
     return argon2GenerateSalt();
   }
 
@@ -70,9 +70,9 @@ export class Argon2Wrapper implements IPasswordHasherBase {
    * @param password
    * @param salt At least 16 bytes, for example from generateSalt. A shorter salt throws a
    * CasError with code CasErrorCode.InvalidParameters.
-   * @returns Array<number>
+   * @returns Buffer
    */
-  public deriveAes128KeyWithSalt(password: Array<number>, salt: Array<number>): Array<number> {
+  public deriveAes128KeyWithSalt(password: Uint8Array, salt: Uint8Array): Buffer {
     if (!password || password.length === 0) {
       throw new Error("You must provide a password to derive an AES-128 key with Argon2");
     }
@@ -86,9 +86,9 @@ export class Argon2Wrapper implements IPasswordHasherBase {
    * @param password
    * @param salt At least 16 bytes, for example from generateSalt. A shorter salt throws a
    * CasError with code CasErrorCode.InvalidParameters.
-   * @returns Array<number>
+   * @returns Buffer
    */
-  public deriveAes256KeyWithSalt(password: Array<number>, salt: Array<number>): Array<number> {
+  public deriveAes256KeyWithSalt(password: Uint8Array, salt: Uint8Array): Buffer {
     if (!password || password.length === 0) {
       throw new Error("You must provide a password to derive an AES-256 key with Argon2");
     }
@@ -102,9 +102,9 @@ export class Argon2Wrapper implements IPasswordHasherBase {
    * @deprecated The salt is discarded, so the key can never be derived again. Use
    * generateSalt and deriveAes128KeyWithSalt instead.
    * @param password
-   * @returns Array<number>
+   * @returns Buffer
    */
-  public deriveAes128Key(password: Array<number>): Array<number> {
+  public deriveAes128Key(password: Uint8Array): Buffer {
     if (!password || password.length === 0) {
       throw new Error("You must provide a password to derive an AES-128 key with Argon2");
     }
@@ -118,9 +118,9 @@ export class Argon2Wrapper implements IPasswordHasherBase {
    * @deprecated The salt is discarded, so the key can never be derived again. Use
    * generateSalt and deriveAes256KeyWithSalt instead.
    * @param password
-   * @returns Array<number>
+   * @returns Buffer
    */
-  public deriveAes256Key(password: Array<number>): Array<number> {
+  public deriveAes256Key(password: Uint8Array): Buffer {
     if (!password || password.length === 0) {
       throw new Error("You must provide a password to derive an AES-256 key with Argon2");
     }

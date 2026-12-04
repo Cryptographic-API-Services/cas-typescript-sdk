@@ -12,19 +12,15 @@ import {
 
 type ShaVector = {
   lengthBits: number;
-  message: number[];
-  digest: number[];
+  message: Uint8Array;
+  digest: Uint8Array;
 };
 
-function hexToBytes(hex: string): number[] {
-  if (!hex) {
-    return [];
-  }
-
-  return Array.from(Buffer.from(hex, "hex"));
+function hexToBytes(hex: string): Buffer {
+  return Buffer.from(hex ?? "", "hex");
 }
 
-function bytesToHex(bytes: number[]): string {
+function bytesToHex(bytes: Uint8Array): string {
   return Buffer.from(bytes).toString("hex");
 }
 
@@ -64,7 +60,7 @@ function parseShaVectors(fileName: string): ShaVector[] {
     }
 
     const message =
-      lengthBits === 0 ? [] : hexToBytes(messageHex).slice(0, lengthBits / 8);
+      lengthBits === 0 ? new Uint8Array(0) : hexToBytes(messageHex).slice(0, lengthBits / 8);
 
     vectors.push({
       lengthBits,
@@ -81,7 +77,7 @@ test.describe("SHA512 Tests", () => {
     const wrapper = new SHAWrapper();
     const tohashed: string = "This is my array to hash";
     const encoder = new TextEncoder();
-    const tohashBytes: Array<number> = Array.from(encoder.encode(tohashed));
+    const tohashBytes: Uint8Array = encoder.encode(tohashed);
     const hashed = wrapper.hash512(tohashBytes);
     expect(hashed).not.toEqual(tohashBytes);
   });
@@ -90,9 +86,9 @@ test.describe("SHA512 Tests", () => {
     const wrapper = new SHAWrapper();
     const tohashed: string = "This is my array to hash";
     const encoder = new TextEncoder();
-    const tohashBytes: Array<number> = Array.from(encoder.encode(tohashed));
+    const tohashBytes: Uint8Array = encoder.encode(tohashed);
     const hashed = wrapper.hash512(tohashBytes);
-    const toVerifyBytes: Array<number> = Array.from(encoder.encode(tohashed));
+    const toVerifyBytes: Uint8Array = encoder.encode(tohashed);
     const verified = wrapper.verify512(hashed, toVerifyBytes);
     expect(verified).toBe(true);
   });
@@ -101,10 +97,10 @@ test.describe("SHA512 Tests", () => {
     const wrapper = new SHAWrapper();
     const tohashed: string = "This is my array to hash";
     const encoder = new TextEncoder();
-    const tohashBytes: Array<number> = Array.from(encoder.encode(tohashed));
+    const tohashBytes: Uint8Array = encoder.encode(tohashed);
     const hashed = wrapper.hash512(tohashBytes);
     const toVerify = "This Is Not The Same";
-    const toVerifyBytes: Array<number> = Array.from(encoder.encode(toVerify));
+    const toVerifyBytes: Uint8Array = encoder.encode(toVerify);
     const verified = wrapper.verify512(hashed, toVerifyBytes);
     expect(verified).toBe(false);
   });
@@ -115,7 +111,7 @@ test.describe("SHA256 Tests", () => {
     const wrapper = new SHAWrapper();
     const tohashed: string = "This is my array to hash";
     const encoder = new TextEncoder();
-    const tohashBytes: Array<number> = Array.from(encoder.encode(tohashed));
+    const tohashBytes: Uint8Array = encoder.encode(tohashed);
     const hashed = wrapper.hash256(tohashBytes);
     expect(hashed).not.toEqual(tohashBytes);
   });
@@ -124,9 +120,9 @@ test.describe("SHA256 Tests", () => {
     const wrapper = new SHAWrapper();
     const tohashed: string = "This is my array to hash";
     const encoder = new TextEncoder();
-    const tohashBytes: Array<number> = Array.from(encoder.encode(tohashed));
+    const tohashBytes: Uint8Array = encoder.encode(tohashed);
     const hashed = wrapper.hash256(tohashBytes);
-    const toVerifyBytes: Array<number> = Array.from(encoder.encode(tohashed));
+    const toVerifyBytes: Uint8Array = encoder.encode(tohashed);
     const verified = wrapper.verify256(hashed, toVerifyBytes);
     expect(verified).toBe(true);
   });
@@ -135,10 +131,10 @@ test.describe("SHA256 Tests", () => {
     const wrapper = new SHAWrapper();
     const tohashed: string = "This is my array to hash";
     const encoder = new TextEncoder();
-    const tohashBytes: Array<number> = Array.from(encoder.encode(tohashed));
+    const tohashBytes: Uint8Array = encoder.encode(tohashed);
     const hashed = wrapper.hash256(tohashBytes);
     const toVerify = "This Is Not The Same";
-    const toVerifyBytes: Array<number> = Array.from(encoder.encode(toVerify));
+    const toVerifyBytes: Uint8Array = encoder.encode(toVerify);
     const verified = wrapper.verify256(hashed, toVerifyBytes);
     expect(verified).toBe(false);
   });
@@ -177,7 +173,7 @@ test.describe("SHA3 NIST vectors", () => {
       expect(empty.length).toBe(1);
       const wrapper = new SHAWrapper();
       const expected = bytesToHex(empty[0].digest);
-      expect(bytesToHex(wrapper[suite.hash]([]))).toBe(expected);
+      expect(bytesToHex(wrapper[suite.hash](new Uint8Array(0)))).toBe(expected);
       expect(bytesToHex(wrapper[suite.hash](null))).toBe(expected);
       expect(bytesToHex(wrapper[suite.hash](undefined))).toBe(expected);
       expect(wrapper[suite.verify](empty[0].digest, null)).toBe(true);
@@ -187,10 +183,10 @@ test.describe("SHA3 NIST vectors", () => {
 
 test.describe("SHA2 Tests", () => {
   const encoder = new TextEncoder();
-  const tohashBytes: Array<number> = Array.from(
+  const tohashBytes: Uint8Array = Buffer.from(
     encoder.encode("This is my array to hash"),
   );
-  const otherBytes: Array<number> = Array.from(
+  const otherBytes: Uint8Array = Buffer.from(
     encoder.encode("This Is Not The Same"),
   );
 
@@ -206,7 +202,7 @@ test.describe("SHA2 Tests", () => {
 
   test("FIPS 180-4 \"abc\" examples", () => {
     const wrapper = new SHA2Wrapper();
-    const abc = Array.from(encoder.encode("abc"));
+    const abc = encoder.encode("abc");
     expect(bytesToHex(wrapper.hash256(abc))).toBe(
       "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
     );
@@ -261,7 +257,7 @@ test.describe("SHA2 Tests", () => {
     const empty512 =
       "cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce" +
       "47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e";
-    for (const input of [[], null, undefined]) {
+    for (const input of [new Uint8Array(0), null, undefined]) {
       expect(bytesToHex(wrapper.hash256(input))).toBe(empty256);
       expect(bytesToHex(wrapper.hash512(input))).toBe(empty512);
       expect(wrapper.verify256(hexToBytes(empty256), input)).toBe(true);
@@ -271,15 +267,15 @@ test.describe("SHA2 Tests", () => {
 
   test("empty input does not verify against a non-empty digest, or vice versa", () => {
     const wrapper = new SHA2Wrapper();
-    expect(wrapper.verify256(wrapper.hash256(tohashBytes), [])).toBe(false);
+    expect(wrapper.verify256(wrapper.hash256(tohashBytes), new Uint8Array(0))).toBe(false);
     expect(wrapper.verify512(wrapper.hash512(tohashBytes), null)).toBe(false);
-    expect(wrapper.verify256(wrapper.hash256([]), tohashBytes)).toBe(false);
+    expect(wrapper.verify256(wrapper.hash256(new Uint8Array(0)), tohashBytes)).toBe(false);
     expect(wrapper.verify512(wrapper.hash512(null), tohashBytes)).toBe(false);
   });
 
   test("an empty or null digest never verifies", () => {
     const wrapper = new SHA2Wrapper();
-    expect(wrapper.verify256([], [])).toBe(false);
+    expect(wrapper.verify256(new Uint8Array(0), new Uint8Array(0))).toBe(false);
     expect(wrapper.verify512(null, null)).toBe(false);
   });
 
@@ -331,7 +327,7 @@ test.describe("Blake2 512", () => {
     const wrapper = new Blake2Wrapper();
     const tohashed: string = "This is my array to hash";
     const encoder = new TextEncoder();
-    const tohashBytes: Array<number> = Array.from(encoder.encode(tohashed));
+    const tohashBytes: Uint8Array = encoder.encode(tohashed);
     const hashed = wrapper.hash512(tohashBytes);
     expect(hashed).not.toEqual(tohashBytes);
   });
@@ -340,9 +336,9 @@ test.describe("Blake2 512", () => {
     const wrapper = new Blake2Wrapper();
     const tohashed: string = "This is my array to hash";
     const encoder = new TextEncoder();
-    const tohashBytes: Array<number> = Array.from(encoder.encode(tohashed));
+    const tohashBytes: Uint8Array = encoder.encode(tohashed);
     const hashed = wrapper.hash512(tohashBytes);
-    const toVerifyBytes: Array<number> = Array.from(encoder.encode(tohashed));
+    const toVerifyBytes: Uint8Array = encoder.encode(tohashed);
     const verified = wrapper.verify512(hashed, toVerifyBytes);
     expect(verified).toBe(true);
   });
@@ -351,10 +347,10 @@ test.describe("Blake2 512", () => {
     const wrapper = new Blake2Wrapper();
     const tohashed: string = "This is my array to hash";
     const encoder = new TextEncoder();
-    const tohashBytes: Array<number> = Array.from(encoder.encode(tohashed));
+    const tohashBytes: Uint8Array = encoder.encode(tohashed);
     const hashed = wrapper.hash512(tohashBytes);
     const toVerify = "This Is Not The Same";
-    const toVerifyBytes: Array<number> = Array.from(encoder.encode(toVerify));
+    const toVerifyBytes: Uint8Array = encoder.encode(toVerify);
     const verified = wrapper.verify512(hashed, toVerifyBytes);
     expect(verified).toBe(false);
   });
@@ -364,7 +360,7 @@ test.describe("Blake2 512", () => {
       const wrapper = new Blake2Wrapper();
       const tohashed: string = "This is my array to hash";
       const encoder = new TextEncoder();
-      const tohashBytes: Array<number> = Array.from(encoder.encode(tohashed));
+      const tohashBytes: Uint8Array = encoder.encode(tohashed);
       const hashed = wrapper.hash256(tohashBytes);
       expect(hashed).not.toEqual(tohashBytes);
     });
@@ -373,9 +369,9 @@ test.describe("Blake2 512", () => {
       const wrapper = new Blake2Wrapper();
       const tohashed: string = "This is my array to hash";
       const encoder = new TextEncoder();
-      const tohashBytes: Array<number> = Array.from(encoder.encode(tohashed));
+      const tohashBytes: Uint8Array = encoder.encode(tohashed);
       const hashed = wrapper.hash256(tohashBytes);
-      const toVerifyBytes: Array<number> = Array.from(encoder.encode(tohashed));
+      const toVerifyBytes: Uint8Array = encoder.encode(tohashed);
       const verified = wrapper.verify256(hashed, toVerifyBytes);
       expect(verified).toBe(true);
     });
@@ -384,10 +380,10 @@ test.describe("Blake2 512", () => {
       const wrapper = new Blake2Wrapper();
       const tohashed: string = "This is my array to hash";
       const encoder = new TextEncoder();
-      const tohashBytes: Array<number> = Array.from(encoder.encode(tohashed));
+      const tohashBytes: Uint8Array = encoder.encode(tohashed);
       const hashed = wrapper.hash256(tohashBytes);
       const toVerify = "This Is Not The Same";
-      const toVerifyBytes: Array<number> = Array.from(encoder.encode(toVerify));
+      const toVerifyBytes: Uint8Array = encoder.encode(toVerify);
       const verified = wrapper.verify256(hashed, toVerifyBytes);
       expect(verified).toBe(false);
     });
@@ -395,7 +391,7 @@ test.describe("Blake2 512", () => {
 });
 
 test.describe("Blake2 RFC 7693 known answers", () => {
-  const abc = Array.from(new TextEncoder().encode("abc"));
+  const abc = new TextEncoder().encode("abc");
   const blake2b512Abc =
     "ba80a53f981c4d0d6a2797b69f12f6e94c212f14685ac4b74b12bb6fdbffa2d1" +
     "7d87c5392aab792dc252d5de4533cc9518d38aa8dbf1925ab92386edd4009923";
@@ -421,13 +417,13 @@ test.describe("Blake2 empty input", () => {
 
   test("hashes empty and null input as the empty message", () => {
     const wrapper = new Blake2Wrapper();
-    for (const input of [[], null, undefined]) {
+    for (const input of [new Uint8Array(0), null, undefined]) {
       expect(bytesToHex(wrapper.hash512(input))).toBe(empty512);
       expect(bytesToHex(wrapper.hash256(input))).toBe(empty256);
       expect(wrapper.verify512(hexToBytes(empty512), input)).toBe(true);
       expect(wrapper.verify256(hexToBytes(empty256), input)).toBe(true);
     }
-    expect(wrapper.verify512(hexToBytes(empty512), [0x61])).toBe(false);
+    expect(wrapper.verify512(hexToBytes(empty512), Uint8Array.of(0x61))).toBe(false);
   });
 });
 
@@ -435,9 +431,9 @@ test.describe("HasherFactory empty input", () => {
   for (const type of [HasherType.SHA, HasherType.SHA2, HasherType.Blake2]) {
     test(`HasherType ${HasherType[type]} hashes null like []`, () => {
       const hasher = new HasherFactory().getHasher(type);
-      expect(hasher.hash256(null)).toEqual(hasher.hash256([]));
-      expect(hasher.hash512(null)).toEqual(hasher.hash512([]));
-      expect(hasher.verify512(hasher.hash512([]), null)).toBe(true);
+      expect(hasher.hash256(null)).toEqual(hasher.hash256(new Uint8Array(0)));
+      expect(hasher.hash512(null)).toEqual(hasher.hash512(new Uint8Array(0)));
+      expect(hasher.verify512(hasher.hash512(new Uint8Array(0)), null)).toBe(true);
     });
   }
 });

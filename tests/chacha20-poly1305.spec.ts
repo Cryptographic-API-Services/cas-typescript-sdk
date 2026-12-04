@@ -8,7 +8,7 @@ test.describe("ChaCha20-Poly1305 Tests", () => {
     const key = chacha.generateKey();
     const nonce = chacha.generateNonce();
     const encoder = new TextEncoder();
-    const plaintext = Array.from(encoder.encode("WelcomeHome"));
+    const plaintext = encoder.encode("WelcomeHome");
     const ciphertext = chacha.encrypt(key, nonce, plaintext);
     const decrypted = chacha.decrypt(key, nonce, ciphertext);
     expect(areEqual(decrypted, plaintext)).toBe(true);
@@ -19,7 +19,7 @@ test.describe("ChaCha20-Poly1305 Tests", () => {
     const key = chacha.generateKey();
     const nonce = chacha.generateNonce();
     const encoder = new TextEncoder();
-    const plaintext = Array.from(encoder.encode("WelcomeHome"));
+    const plaintext = encoder.encode("WelcomeHome");
     const ciphertext = chacha.encrypt(key, nonce, plaintext);
     const wrongKey = chacha.generateKey();
     expect(() => chacha.decrypt(wrongKey, nonce, ciphertext)).toThrow();

@@ -7,8 +7,8 @@ import {
   loadWycheproof,
 } from "./helpers/wycheproof";
 
-type Sign = (key: number[], message: number[]) => number[];
-type Verify = (key: number[], message: number[], tag: number[]) => boolean;
+type Sign = (key: Uint8Array, message: Uint8Array) => Uint8Array;
+type Verify = (key: Uint8Array, message: Uint8Array, tag: Uint8Array) => boolean;
 
 type HmacSuite = {
   name: string;

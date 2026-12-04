@@ -12,8 +12,8 @@ export class CmacWrapper {
      * @param message The message to authenticate
      * @returns The 16-byte CMAC tag
      */
-    public cmacAes128SignBytes(key: Array<number>, message: Array<number> | null | undefined): Array<number> {
-        return cmacAes128Sign(key, message ?? []);
+    public cmacAes128SignBytes(key: Uint8Array, message: Uint8Array | null | undefined): Buffer {
+        return cmacAes128Sign(key, message ?? new Uint8Array(0));
     }
 
     /**
@@ -23,8 +23,8 @@ export class CmacWrapper {
      * @param tag The 16-byte tag to verify
      * @returns True if the tag is valid for the key and message; false for any other tag, including one of the wrong length
      */
-    public cmacAes128VerifyBytes(key: Array<number>, message: Array<number> | null | undefined, tag: Array<number>): boolean {
-        return cmacAes128Verify(key, message ?? [], tag);
+    public cmacAes128VerifyBytes(key: Uint8Array, message: Uint8Array | null | undefined, tag: Uint8Array): boolean {
+        return cmacAes128Verify(key, message ?? new Uint8Array(0), tag);
     }
 
     /**
@@ -33,8 +33,8 @@ export class CmacWrapper {
      * @param message The message to authenticate
      * @returns The 16-byte CMAC tag
      */
-    public cmacAes256SignBytes(key: Array<number>, message: Array<number> | null | undefined): Array<number> {
-        return cmacAes256Sign(key, message ?? []);
+    public cmacAes256SignBytes(key: Uint8Array, message: Uint8Array | null | undefined): Buffer {
+        return cmacAes256Sign(key, message ?? new Uint8Array(0));
     }
 
     /**
@@ -44,7 +44,7 @@ export class CmacWrapper {
      * @param tag The 16-byte tag to verify
      * @returns True if the tag is valid for the key and message; false for any other tag, including one of the wrong length
      */
-    public cmacAes256VerifyBytes(key: Array<number>, message: Array<number> | null | undefined, tag: Array<number>): boolean {
-        return cmacAes256Verify(key, message ?? [], tag);
+    public cmacAes256VerifyBytes(key: Uint8Array, message: Uint8Array | null | undefined, tag: Uint8Array): boolean {
+        return cmacAes256Verify(key, message ?? new Uint8Array(0), tag);
     }
 }

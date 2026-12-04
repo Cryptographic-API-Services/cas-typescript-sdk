@@ -9,7 +9,7 @@ import {
 } from "../src-ts/index";
 import { areEqual } from "./helpers/array";
 
-type Bytes = Array<number>;
+type Bytes = Uint8Array;
 
 interface AadCipher {
   name: string;
@@ -90,7 +90,7 @@ const ciphers: AadCipher[] = [
   },
 ];
 
-const toBytes = (text: string): Bytes => Array.from(new TextEncoder().encode(text));
+const toBytes = (text: string): Bytes => new TextEncoder().encode(text);
 
 function expectCode(fn: () => unknown, code: CasErrorCode): void {
   let caught: unknown;
@@ -120,23 +120,23 @@ for (const cipher of ciphers) {
       const nonce = cipher.nonce();
       const ciphertext = cipher.encryptWithAad(key, nonce, plaintext, aad);
       expectCode(() => cipher.decryptWithAad(key, nonce, ciphertext, toBytes("record-id: 8")), CasErrorCode.DecryptionFailed);
-      expectCode(() => cipher.decryptWithAad(key, nonce, ciphertext, []), CasErrorCode.DecryptionFailed);
+      expectCode(() => cipher.decryptWithAad(key, nonce, ciphertext, new Uint8Array(0)), CasErrorCode.DecryptionFailed);
       expectCode(() => cipher.decrypt(key, nonce, ciphertext), CasErrorCode.DecryptionFailed);
     });
 
     test("empty AAD gives the same output as the API without AAD", () => {
       const key = cipher.key();
       const nonce = cipher.nonce();
-      const withEmptyAad = cipher.encryptWithAad(key, nonce, plaintext, []);
+      const withEmptyAad = cipher.encryptWithAad(key, nonce, plaintext, new Uint8Array(0));
       expect(areEqual(withEmptyAad, cipher.encrypt(key, nonce, plaintext))).toBe(true);
       expect(areEqual(cipher.decrypt(key, nonce, withEmptyAad), plaintext)).toBe(true);
-      expect(areEqual(cipher.decryptWithAad(key, nonce, cipher.encrypt(key, nonce, plaintext), []), plaintext)).toBe(true);
+      expect(areEqual(cipher.decryptWithAad(key, nonce, cipher.encrypt(key, nonce, plaintext), new Uint8Array(0)), plaintext)).toBe(true);
     });
 
     test("nonce || encryptWithAad output opens with the same AAD", () => {
       const key = cipher.key();
       const nonce = cipher.nonce();
-      const sealed = [...nonce, ...cipher.encryptWithAad(key, nonce, plaintext, aad)];
+      const sealed = Buffer.concat([nonce, cipher.encryptWithAad(key, nonce, plaintext, aad)]);
       expect(areEqual(cipher.open(key, sealed, aad), plaintext)).toBe(true);
     });
 

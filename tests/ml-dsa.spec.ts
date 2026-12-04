@@ -9,7 +9,7 @@ test.describe("ML-DSA-65 Tests", () => {
     expect(keyPair.verificationKey.length).toBe(1952);
 
     const encoder = new TextEncoder();
-    const message = Array.from(encoder.encode("ThisIsMyMessageToSign"));
+    const message = encoder.encode("ThisIsMyMessageToSign");
     const signature = mlDsa.sign(message, keyPair.signingKey);
     const verified = mlDsa.verify(message, signature, keyPair.verificationKey);
     expect(verified).toBe(true);
@@ -19,7 +19,7 @@ test.describe("ML-DSA-65 Tests", () => {
   test("signing is deterministic", () => {
     const mlDsa = new MlDsa65Wrapper();
     const keyPair = mlDsa.generateKeyPair();
-    const message = Array.from(new TextEncoder().encode("ThisIsMyMessageToSign"));
+    const message = new TextEncoder().encode("ThisIsMyMessageToSign");
     const first = mlDsa.sign(message, keyPair.signingKey);
     const second = mlDsa.sign(message, keyPair.signingKey);
     expect(second).toEqual(first);
@@ -29,9 +29,9 @@ test.describe("ML-DSA-65 Tests", () => {
     const mlDsa = new MlDsa65Wrapper();
     const keyPair = mlDsa.generateKeyPair();
     const encoder = new TextEncoder();
-    const message = Array.from(encoder.encode("ThisIsMyMessageToSign"));
+    const message = encoder.encode("ThisIsMyMessageToSign");
     const signature = mlDsa.sign(message, keyPair.signingKey);
-    const tampered = Array.from(encoder.encode("ThisIsMyMessageToSign2"));
+    const tampered = encoder.encode("ThisIsMyMessageToSign2");
     const verified = mlDsa.verify(tampered, signature, keyPair.verificationKey);
     expect(verified).toBe(false);
   });
@@ -40,7 +40,7 @@ test.describe("ML-DSA-65 Tests", () => {
     const mlDsa = new MlDsa65Wrapper();
     const signer = mlDsa.generateKeyPair();
     const other = mlDsa.generateKeyPair();
-    const message = Array.from(new TextEncoder().encode("ThisIsMyMessageToSign"));
+    const message = new TextEncoder().encode("ThisIsMyMessageToSign");
     const signature = mlDsa.sign(message, signer.signingKey);
     expect(mlDsa.verify(message, signature, other.verificationKey)).toBe(false);
   });
@@ -48,9 +48,9 @@ test.describe("ML-DSA-65 Tests", () => {
   test("verify fails for a tampered signature", () => {
     const mlDsa = new MlDsa65Wrapper();
     const keyPair = mlDsa.generateKeyPair();
-    const message = Array.from(new TextEncoder().encode("ThisIsMyMessageToSign"));
+    const message = new TextEncoder().encode("ThisIsMyMessageToSign");
     const signature = mlDsa.sign(message, keyPair.signingKey);
-    const tampered = [...signature];
+    const tampered = Buffer.from(signature);
     // Flip a byte of the commitment hash c~; the trailing bytes encode hints and
     // would make the signature unparseable (which throws) rather than invalid.
     tampered[0] ^= 0xff;
@@ -60,17 +60,17 @@ test.describe("ML-DSA-65 Tests", () => {
   test("wrong-length signature throws", () => {
     const mlDsa = new MlDsa65Wrapper();
     const keyPair = mlDsa.generateKeyPair();
-    const message = Array.from(new TextEncoder().encode("ThisIsMyMessageToSign"));
-    expect(() => mlDsa.verify(message, [1, 2, 3], keyPair.verificationKey)).toThrow();
+    const message = new TextEncoder().encode("ThisIsMyMessageToSign");
+    expect(() => mlDsa.verify(message, Uint8Array.of(1, 2, 3), keyPair.verificationKey)).toThrow();
   });
 
   test("wrong-length keys throw", () => {
     const mlDsa = new MlDsa65Wrapper();
     const keyPair = mlDsa.generateKeyPair();
     const encoder = new TextEncoder();
-    const message = Array.from(encoder.encode("ThisIsMyMessageToSign"));
-    expect(() => mlDsa.sign(message, [1, 2, 3])).toThrow();
+    const message = encoder.encode("ThisIsMyMessageToSign");
+    expect(() => mlDsa.sign(message, Uint8Array.of(1, 2, 3))).toThrow();
     const signature = mlDsa.sign(message, keyPair.signingKey);
-    expect(() => mlDsa.verify(message, signature, [1, 2, 3])).toThrow();
+    expect(() => mlDsa.verify(message, signature, Uint8Array.of(1, 2, 3))).toThrow();
   });
 });

@@ -33,10 +33,10 @@ export class AESGCMSIVWrapper {
      * @param plaintext
      * @param aad optional additional authenticated data: not encrypted or stored in the
      * output, but the same bytes must be passed to aes128Open. Omitting it is the same as empty AAD.
-     * @returns Array<number>
+     * @returns Buffer
      */
 
-    public aes128Seal(aesKey: Array<number>, plaintext: Array<number>, aad?: Array<number>): Array<number> {
+    public aes128Seal(aesKey: Uint8Array, plaintext: Uint8Array, aad?: Uint8Array): Buffer {
         return aes128GcmSivSeal(aesKey, plaintext, aad);
     }
 
@@ -48,10 +48,10 @@ export class AESGCMSIVWrapper {
      * @param aesKey the key passed to aes128Seal
      * @param sealed output of aes128Seal
      * @param aad the AAD passed to aes128Seal, if any
-     * @returns Array<number>
+     * @returns Buffer
      */
 
-    public aes128Open(aesKey: Array<number>, sealed: Array<number>, aad?: Array<number>): Array<number> {
+    public aes128Open(aesKey: Uint8Array, sealed: Uint8Array, aad?: Uint8Array): Buffer {
         return aes128GcmSivOpen(aesKey, sealed, aad);
     }
 
@@ -64,10 +64,10 @@ export class AESGCMSIVWrapper {
      * @param plaintext
      * @param aad optional additional authenticated data: not encrypted or stored in the
      * output, but the same bytes must be passed to aes256Open. Omitting it is the same as empty AAD.
-     * @returns Array<number>
+     * @returns Buffer
      */
 
-    public aes256Seal(aesKey: Array<number>, plaintext: Array<number>, aad?: Array<number>): Array<number> {
+    public aes256Seal(aesKey: Uint8Array, plaintext: Uint8Array, aad?: Uint8Array): Buffer {
         return aes256GcmSivSeal(aesKey, plaintext, aad);
     }
 
@@ -79,10 +79,10 @@ export class AESGCMSIVWrapper {
      * @param aesKey the key passed to aes256Seal
      * @param sealed output of aes256Seal
      * @param aad the AAD passed to aes256Seal, if any
-     * @returns Array<number>
+     * @returns Buffer
      */
 
-    public aes256Open(aesKey: Array<number>, sealed: Array<number>, aad?: Array<number>): Array<number> {
+    public aes256Open(aesKey: Uint8Array, sealed: Uint8Array, aad?: Uint8Array): Buffer {
         return aes256GcmSivOpen(aesKey, sealed, aad);
     }
 
@@ -91,7 +91,7 @@ export class AESGCMSIVWrapper {
      * @returns returns a 128 bit AES-GCM-SIV key
      */
 
-    public aes128Key(): Array<number> {
+    public aes128Key(): Buffer {
         return aes128GcmSivKey();
     }
 
@@ -100,16 +100,16 @@ export class AESGCMSIVWrapper {
      * @returns returns a 256 bit AES-GCM-SIV key
      */
 
-    public aes256Key(): Array<number> {
+    public aes256Key(): Buffer {
         return aes256GcmSivKey();
     }
 
     /**
      * Generates a 96 bit AES-GCM-SIV nonce
-     * @returns Array<number>
+     * @returns Buffer
      */
 
-    public generateNonce(): Array<number> {
+    public generateNonce(): Buffer {
         return aesGcmSivNonce();
     }
 
@@ -120,10 +120,10 @@ export class AESGCMSIVWrapper {
      * @param aesKey
      * @param nonce
      * @param plaintext
-     * @returns Array<number>
+     * @returns Buffer
      */
 
-    public aes128Encrypt(aesKey: Array<number>, nonce: Array<number>, plaintext: Array<number>): Array<number> {
+    public aes128Encrypt(aesKey: Uint8Array, nonce: Uint8Array, plaintext: Uint8Array): Buffer {
         return aes128GcmSivEncrypt(aesKey, nonce, plaintext);
     }
 
@@ -132,10 +132,10 @@ export class AESGCMSIVWrapper {
      * @param aesKey
      * @param nonce
      * @param ciphertext
-     * @returns Array<number>
+     * @returns Buffer
      */
 
-    public aes128Decrypt(aesKey: Array<number>, nonce: Array<number>, ciphertext: Array<number>): Array<number> {
+    public aes128Decrypt(aesKey: Uint8Array, nonce: Uint8Array, ciphertext: Uint8Array): Buffer {
         return aes128GcmSivDecrypt(aesKey, nonce, ciphertext);
     }
 
@@ -146,10 +146,10 @@ export class AESGCMSIVWrapper {
      * @param aesKey
      * @param nonce
      * @param plaintext
-     * @returns Array<number>
+     * @returns Buffer
      */
 
-    public aes256Encrypt(aesKey: Array<number>, nonce: Array<number>, plaintext: Array<number>): Array<number> {
+    public aes256Encrypt(aesKey: Uint8Array, nonce: Uint8Array, plaintext: Uint8Array): Buffer {
         return aes256GcmSivEncrypt(aesKey, nonce, plaintext);
     }
 
@@ -158,10 +158,10 @@ export class AESGCMSIVWrapper {
      * @param aesKey
      * @param nonce
      * @param ciphertext
-     * @returns Array<number>
+     * @returns Buffer
      */
 
-    public aes256Decrypt(aesKey: Array<number>, nonce: Array<number>, ciphertext: Array<number>): Array<number> {
+    public aes256Decrypt(aesKey: Uint8Array, nonce: Uint8Array, ciphertext: Uint8Array): Buffer {
         return aes256GcmSivDecrypt(aesKey, nonce, ciphertext);
     }
 
@@ -179,10 +179,10 @@ export class AESGCMSIVWrapper {
      * @param nonce 12 byte nonce
      * @param plaintext
      * @param aad additional authenticated data
-     * @returns Array<number>
+     * @returns Buffer
      */
 
-    public aes128EncryptWithAad(aesKey: Array<number>, nonce: Array<number>, plaintext: Array<number>, aad: Array<number>): Array<number> {
+    public aes128EncryptWithAad(aesKey: Uint8Array, nonce: Uint8Array, plaintext: Uint8Array, aad: Uint8Array): Buffer {
         return aes128GcmSivEncryptWithAad(aesKey, nonce, plaintext, aad);
     }
 
@@ -193,10 +193,10 @@ export class AESGCMSIVWrapper {
      * @param nonce the nonce passed to aes128EncryptWithAad
      * @param ciphertext
      * @param aad the AAD passed to aes128EncryptWithAad
-     * @returns Array<number>
+     * @returns Buffer
      */
 
-    public aes128DecryptWithAad(aesKey: Array<number>, nonce: Array<number>, ciphertext: Array<number>, aad: Array<number>): Array<number> {
+    public aes128DecryptWithAad(aesKey: Uint8Array, nonce: Uint8Array, ciphertext: Uint8Array, aad: Uint8Array): Buffer {
         return aes128GcmSivDecryptWithAad(aesKey, nonce, ciphertext, aad);
     }
 
@@ -214,10 +214,10 @@ export class AESGCMSIVWrapper {
      * @param nonce 12 byte nonce
      * @param plaintext
      * @param aad additional authenticated data
-     * @returns Array<number>
+     * @returns Buffer
      */
 
-    public aes256EncryptWithAad(aesKey: Array<number>, nonce: Array<number>, plaintext: Array<number>, aad: Array<number>): Array<number> {
+    public aes256EncryptWithAad(aesKey: Uint8Array, nonce: Uint8Array, plaintext: Uint8Array, aad: Uint8Array): Buffer {
         return aes256GcmSivEncryptWithAad(aesKey, nonce, plaintext, aad);
     }
 
@@ -228,10 +228,10 @@ export class AESGCMSIVWrapper {
      * @param nonce the nonce passed to aes256EncryptWithAad
      * @param ciphertext
      * @param aad the AAD passed to aes256EncryptWithAad
-     * @returns Array<number>
+     * @returns Buffer
      */
 
-    public aes256DecryptWithAad(aesKey: Array<number>, nonce: Array<number>, ciphertext: Array<number>, aad: Array<number>): Array<number> {
+    public aes256DecryptWithAad(aesKey: Uint8Array, nonce: Uint8Array, ciphertext: Uint8Array, aad: Uint8Array): Buffer {
         return aes256GcmSivDecryptWithAad(aesKey, nonce, ciphertext, aad);
     }
 
@@ -245,10 +245,10 @@ export class AESGCMSIVWrapper {
      * @param sharedSecret Output of X25519Wrapper.generateSharedSecret.
      * @param publicKeyA One party's 32 byte X25519 public key.
      * @param publicKeyB The other party's 32 byte X25519 public key.
-     * @returns Array<number>
+     * @returns Buffer
      */
 
-    public aes128KeyFromX25519SharedSecret(sharedSecret: Array<number>, publicKeyA: Array<number>, publicKeyB: Array<number>): Array<number> {
+    public aes128KeyFromX25519SharedSecret(sharedSecret: Uint8Array, publicKeyA: Uint8Array, publicKeyB: Uint8Array): Buffer {
         return aes128GcmSivKeyFromX25519SharedSecret(sharedSecret, publicKeyA, publicKeyB);
     }
 
@@ -262,30 +262,30 @@ export class AESGCMSIVWrapper {
      * @param sharedSecret Output of X25519Wrapper.generateSharedSecret.
      * @param publicKeyA One party's 32 byte X25519 public key.
      * @param publicKeyB The other party's 32 byte X25519 public key.
-     * @returns Array<number>
+     * @returns Buffer
      */
 
-    public aes256KeyFromX25519SharedSecret(sharedSecret: Array<number>, publicKeyA: Array<number>, publicKeyB: Array<number>): Array<number> {
+    public aes256KeyFromX25519SharedSecret(sharedSecret: Uint8Array, publicKeyA: Uint8Array, publicKeyB: Uint8Array): Buffer {
         return aes256GcmSivKeyFromX25519SharedSecret(sharedSecret, publicKeyA, publicKeyB);
     }
 
     /**
      * Validates a caller-supplied 16 byte key for AES-128-GCM-SIV. Throws if the length is wrong.
      * @param key
-     * @returns Array<number>
+     * @returns Buffer
      */
 
-    public aes128KeyFromBytes(key: Array<number>): Array<number> {
+    public aes128KeyFromBytes(key: Uint8Array): Buffer {
         return aes128GcmSivKeyFromVec(key);
     }
 
     /**
      * Validates a caller-supplied 32 byte key for AES-256-GCM-SIV. Throws if the length is wrong.
      * @param key
-     * @returns Array<number>
+     * @returns Buffer
      */
 
-    public aes256KeyFromBytes(key: Array<number>): Array<number> {
+    public aes256KeyFromBytes(key: Uint8Array): Buffer {
         return aes256GcmSivKeyFromVec(key);
     }
 }

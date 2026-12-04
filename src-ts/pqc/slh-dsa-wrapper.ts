@@ -24,10 +24,10 @@ export class SlhDsaWrapper {
      * and signing is noticeably slower than the other signature algorithms in this SDK.
      * @param message
      * @param signingKey
-     * @returns Array<number>
+     * @returns Buffer
      */
 
-    public sign(message: Array<number>, signingKey: Array<number>): Array<number> {
+    public sign(message: Uint8Array, signingKey: Uint8Array): Buffer {
         return slhDsaSign(message, signingKey);
     }
 
@@ -39,7 +39,7 @@ export class SlhDsaWrapper {
      * @returns boolean
      */
 
-    public verify(message: Array<number>, signature: Array<number>, verificationKey: Array<number>): boolean {
+    public verify(message: Uint8Array, signature: Uint8Array, verificationKey: Uint8Array): boolean {
         return slhDsaVerify(message, signature, verificationKey);
     }
 }

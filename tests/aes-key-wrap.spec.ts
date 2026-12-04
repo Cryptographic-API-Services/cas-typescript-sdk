@@ -71,7 +71,7 @@ test.describe("AES key wrap Tests", () => {
     const kek256 = kw.aes256GenerateKek();
     const key = kw.aes256GenerateKek();
 
-    const cases: Array<[(kek: number[], data: number[]) => number[], (kek: number[], wrapped: number[]) => number[], number[], number[]]> = [
+    const cases: Array<[(kek: Uint8Array, data: Uint8Array) => Uint8Array, (kek: Uint8Array, wrapped: Uint8Array) => Uint8Array, Uint8Array, Uint8Array]> = [
       [kw.aes128WrapKey.bind(kw), kw.aes128UnwrapKey.bind(kw), kek128, key],
       [kw.aes256WrapKey.bind(kw), kw.aes256UnwrapKey.bind(kw), kek256, key],
       [kw.aes128WrapKeyWithPadding.bind(kw), kw.aes128UnwrapKeyWithPadding.bind(kw), kek128, key.slice(0, 20)],
@@ -80,11 +80,11 @@ test.describe("AES key wrap Tests", () => {
     for (const [wrap, unwrap, kek, data] of cases) {
       const wrapped = wrap(kek, data);
       for (const index of [0, wrapped.length - 1]) {
-        const tampered = [...wrapped];
+        const tampered = Buffer.from(wrapped);
         tampered[index] ^= 0x01;
         expectCasError(() => unwrap(kek, tampered), CasErrorCode.DecryptionFailed);
       }
-      const wrongKek = [...kek];
+      const wrongKek = Buffer.from(kek);
       wrongKek[0] ^= 0x01;
       expectCasError(() => unwrap(wrongKek, wrapped), CasErrorCode.DecryptionFailed);
     }
@@ -95,13 +95,13 @@ test.describe("AES key wrap Tests", () => {
     const kek128 = kw.aes128GenerateKek();
     const kek256 = kw.aes256GenerateKek();
     for (const length of [17, 20, 31]) {
-      const data = new Array(length).fill(0x42);
+      const data = Buffer.alloc(length, 0x42);
       expectCasError(() => kw.aes128WrapKey(kek128, data), CasErrorCode.InvalidInput);
       expectCasError(() => kw.aes256WrapKey(kek256, data), CasErrorCode.InvalidInput);
       expect(kw.aes256UnwrapKeyWithPadding(kek256, kw.aes256WrapKeyWithPadding(kek256, data))).toEqual(data);
     }
-    expectCasError(() => kw.aes128WrapKey(kek128, new Array(8).fill(0x42)), CasErrorCode.InvalidInput);
-    expectCasError(() => kw.aes128UnwrapKey(kek128, new Array(28).fill(0x42)), CasErrorCode.InvalidInput);
+    expectCasError(() => kw.aes128WrapKey(kek128, Buffer.alloc(8, 0x42)), CasErrorCode.InvalidInput);
+    expectCasError(() => kw.aes128UnwrapKey(kek128, Buffer.alloc(28, 0x42)), CasErrorCode.InvalidInput);
   });
 
   test("rejects empty key data, wrong KEK lengths and missing arguments", () => {
@@ -109,12 +109,12 @@ test.describe("AES key wrap Tests", () => {
     const kek128 = kw.aes128GenerateKek();
     const kek256 = kw.aes256GenerateKek();
     const key = kw.aes128GenerateKek();
-    expectCasError(() => kw.aes128WrapKeyWithPadding(kek128, []), CasErrorCode.InvalidInput);
-    expectCasError(() => kw.aes256WrapKey(kek256, []), CasErrorCode.InvalidInput);
+    expectCasError(() => kw.aes128WrapKeyWithPadding(kek128, new Uint8Array(0)), CasErrorCode.InvalidInput);
+    expectCasError(() => kw.aes256WrapKey(kek256, new Uint8Array(0)), CasErrorCode.InvalidInput);
     expectCasError(() => kw.aes128WrapKey(kek256, key), CasErrorCode.InvalidKey);
     expectCasError(() => kw.aes256WrapKeyWithPadding(kek128, key), CasErrorCode.InvalidKey);
 
-    const missing = undefined as unknown as number[];
+    const missing = undefined as unknown as Uint8Array;
     expect(() => kw.aes128WrapKey(missing, key)).toThrow("kek must be a byte array");
     expect(() => kw.aes256UnwrapKeyWithPadding(kek256, missing)).toThrow("wrappedKey must be a byte array");
   });

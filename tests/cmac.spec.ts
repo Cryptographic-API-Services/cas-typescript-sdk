@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { CasErrorCode, CmacWrapper, isCasError } from "../src-ts/index";
 
-const hex = (value: string): number[] => Array.from(Buffer.from(value, "hex"));
+const hex = (value: string): Uint8Array => Buffer.from(value, "hex");
 
 function expectInvalidKey(fn: () => unknown): void {
   let caught: unknown;
@@ -20,7 +20,7 @@ const cases = [
     key: hex("2b7e151628aed2a6abf7158809cf4f3c"),
     emptyTag: hex("bb1d6929e95937287fa37d129b756746"),
     blockTag: hex("070a16b46b4d4144f79bdd9dd04a287c"),
-    wrongKeys: [[], new Array(15).fill(0), new Array(24).fill(0), new Array(32).fill(0)],
+    wrongKeys: [new Uint8Array(0), Buffer.alloc(15, 0), Buffer.alloc(24, 0), Buffer.alloc(32, 0)],
     sign: (c: CmacWrapper) => c.cmacAes128SignBytes.bind(c),
     verify: (c: CmacWrapper) => c.cmacAes128VerifyBytes.bind(c),
   },
@@ -29,7 +29,7 @@ const cases = [
     key: hex("603deb1015ca71be2b73aef0857d77811f352c073b6108d72d9810a30914dff4"),
     emptyTag: hex("028962f61b7bf89efc6b551f4667d983"),
     blockTag: hex("28a7023f452e8f82bd4bf28d8c37c35c"),
-    wrongKeys: [[], new Array(16).fill(0), new Array(24).fill(0), new Array(33).fill(0)],
+    wrongKeys: [new Uint8Array(0), Buffer.alloc(16, 0), Buffer.alloc(24, 0), Buffer.alloc(33, 0)],
     sign: (c: CmacWrapper) => c.cmacAes256SignBytes.bind(c),
     verify: (c: CmacWrapper) => c.cmacAes256VerifyBytes.bind(c),
   },
@@ -48,19 +48,19 @@ for (const mac of cases) {
     });
 
     test("signs and verifies an empty or null message", () => {
-      for (const message of [[], null, undefined]) {
+      for (const message of [new Uint8Array(0), null, undefined]) {
         expect(sign(mac.key, message)).toEqual(mac.emptyTag);
         expect(verify(mac.key, message, mac.emptyTag)).toBe(true);
       }
     });
 
     test("rejects a tampered message, a tampered tag and a truncated tag", () => {
-      const tampered = [...mac.blockTag];
+      const tampered = Buffer.from(mac.blockTag);
       tampered[0] ^= 1;
-      expect(verify(mac.key, [...block, 0], mac.blockTag)).toBe(false);
+      expect(verify(mac.key, Buffer.concat([block, Uint8Array.of(0)]), mac.blockTag)).toBe(false);
       expect(verify(mac.key, block, tampered)).toBe(false);
       expect(verify(mac.key, block, mac.blockTag.slice(0, 8))).toBe(false);
-      expect(verify(mac.key, block, [])).toBe(false);
+      expect(verify(mac.key, block, new Uint8Array(0))).toBe(false);
     });
 
     test("throws CAS_INVALID_KEY for a key of the wrong length", () => {

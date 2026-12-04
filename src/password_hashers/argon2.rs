@@ -1,4 +1,5 @@
 
+use napi::bindgen_prelude::Buffer;
 use napi_derive::napi;
 use cas_lib::password_hashers::argon2::CASArgon;
 
@@ -18,30 +19,30 @@ pub fn argon2_hash_params(memory_cost: u32, iterations: u32, parallelism: u32, p
 }
 
 #[napi]
-pub fn argon2_generate_salt() -> Vec<u8> {
-    CASArgon::generate_salt()
+pub fn argon2_generate_salt() -> Buffer {
+    CASArgon::generate_salt().into()
 }
 
 #[napi]
-pub fn argon2_derive_aes_128_key_with_salt(password: Vec<u8>, salt: Vec<u8>) -> crate::Result<Vec<u8>> {
-    crate::map_cas_err(CASArgon::derive_aes_128_key_with_salt(password, salt))
+pub fn argon2_derive_aes_128_key_with_salt(password: &[u8], salt: &[u8]) -> crate::Result<Buffer> {
+    crate::map_cas_bytes(CASArgon::derive_aes_128_key_with_salt(password.to_vec(), salt.to_vec()))
 }
 
 #[napi]
-pub fn argon2_derive_aes_256_key_with_salt(password: Vec<u8>, salt: Vec<u8>) -> crate::Result<Vec<u8>> {
-    crate::map_cas_err(CASArgon::derive_aes_256_key_with_salt(password, salt))
-}
-
-#[napi]
-#[allow(deprecated)]
-pub fn argon2_derive_aes_128_key(password: Vec<u8>) -> crate::Result<Vec<u8>> {
-    crate::map_cas_err(CASArgon::derive_aes_128_key(password))
+pub fn argon2_derive_aes_256_key_with_salt(password: &[u8], salt: &[u8]) -> crate::Result<Buffer> {
+    crate::map_cas_bytes(CASArgon::derive_aes_256_key_with_salt(password.to_vec(), salt.to_vec()))
 }
 
 #[napi]
 #[allow(deprecated)]
-pub fn argon2_derive_aes_256_key(password: Vec<u8>) -> crate::Result<Vec<u8>> {
-    crate::map_cas_err(CASArgon::derive_aes_256_key(password))
+pub fn argon2_derive_aes_128_key(password: &[u8]) -> crate::Result<Buffer> {
+    crate::map_cas_bytes(CASArgon::derive_aes_128_key(password.to_vec()))
+}
+
+#[napi]
+#[allow(deprecated)]
+pub fn argon2_derive_aes_256_key(password: &[u8]) -> crate::Result<Buffer> {
+    crate::map_cas_bytes(CASArgon::derive_aes_256_key(password.to_vec()))
 }
 
 #[test]
@@ -100,68 +101,68 @@ pub fn argon2_verify_test() {
 #[test]
 pub fn argon2_derive_aes_128_key_test() {
     let password = crate::test_util::random_password().into_bytes();
-    let key = argon2_derive_aes_128_key(password.clone()).unwrap();
+    let key = argon2_derive_aes_128_key(&password).unwrap().to_vec();
     assert_eq!(key.len(), 16);
     // A random salt is generated per call, so the same password must not repeat a key.
-    let second_key = argon2_derive_aes_128_key(password).unwrap();
+    let second_key = argon2_derive_aes_128_key(&password).unwrap().to_vec();
     assert_ne!(key, second_key);
 }
 
 #[test]
 pub fn argon2_derive_aes_256_key_test() {
     let password = crate::test_util::random_password().into_bytes();
-    let key = argon2_derive_aes_256_key(password.clone()).unwrap();
+    let key = argon2_derive_aes_256_key(&password).unwrap().to_vec();
     assert_eq!(key.len(), 32);
-    let second_key = argon2_derive_aes_256_key(password).unwrap();
+    let second_key = argon2_derive_aes_256_key(&password).unwrap().to_vec();
     assert_ne!(key, second_key);
 }
 
 #[test]
 pub fn argon2_generate_salt_test() {
-    let salt = argon2_generate_salt();
+    let salt = argon2_generate_salt().to_vec();
     assert_eq!(salt.len(), 16);
-    assert_ne!(salt, argon2_generate_salt());
+    assert_ne!(salt, argon2_generate_salt().to_vec());
 }
 
 #[test]
 pub fn argon2_derive_aes_128_key_with_salt_test() {
     let password = crate::test_util::random_password().into_bytes();
-    let salt = argon2_generate_salt();
-    let key = argon2_derive_aes_128_key_with_salt(password.clone(), salt.clone()).unwrap();
+    let salt = argon2_generate_salt().to_vec();
+    let key = argon2_derive_aes_128_key_with_salt(&password, &salt).unwrap().to_vec();
     assert_eq!(key.len(), 16);
-    assert_eq!(key, argon2_derive_aes_128_key_with_salt(password.clone(), salt).unwrap());
-    assert_ne!(key, argon2_derive_aes_128_key_with_salt(password, argon2_generate_salt()).unwrap());
+    assert_eq!(key, argon2_derive_aes_128_key_with_salt(&password, &salt).unwrap().to_vec());
+    assert_ne!(key, argon2_derive_aes_128_key_with_salt(&password, &argon2_generate_salt().to_vec()).unwrap().to_vec());
 }
 
 #[test]
 pub fn argon2_derive_aes_256_key_with_salt_test() {
     let password = crate::test_util::random_password().into_bytes();
-    let salt = argon2_generate_salt();
-    let key = argon2_derive_aes_256_key_with_salt(password.clone(), salt.clone()).unwrap();
+    let salt = argon2_generate_salt().to_vec();
+    let key = argon2_derive_aes_256_key_with_salt(&password, &salt).unwrap().to_vec();
     assert_eq!(key.len(), 32);
-    assert_eq!(key, argon2_derive_aes_256_key_with_salt(password.clone(), salt).unwrap());
-    assert_ne!(key, argon2_derive_aes_256_key_with_salt(password, argon2_generate_salt()).unwrap());
+    assert_eq!(key, argon2_derive_aes_256_key_with_salt(&password, &salt).unwrap().to_vec());
+    assert_ne!(key, argon2_derive_aes_256_key_with_salt(&password, &argon2_generate_salt().to_vec()).unwrap().to_vec());
 }
 
 #[test]
 pub fn argon2_derive_aes_key_with_short_salt_test() {
     let password = crate::test_util::random_password().into_bytes();
     // A generated salt, shortened by one byte. A zero-filled literal is a hard-coded salt.
-    let mut short = argon2_generate_salt();
+    let mut short = argon2_generate_salt().to_vec();
     short.pop();
-    assert!(argon2_derive_aes_128_key_with_salt(password.clone(), short.clone()).is_err());
-    assert!(argon2_derive_aes_256_key_with_salt(password.clone(), short).is_err());
-    assert!(argon2_derive_aes_256_key_with_salt(password, argon2_generate_salt()).is_ok());
+    assert!(argon2_derive_aes_128_key_with_salt(&password, &short).is_err());
+    assert!(argon2_derive_aes_256_key_with_salt(&password, &short).is_err());
+    assert!(argon2_derive_aes_256_key_with_salt(&password, &argon2_generate_salt().to_vec()).is_ok());
 }
 
 #[test]
 pub fn argon2_derive_aes_256_key_encrypt_decrypt_test() {
     use crate::symmetric::aes::{aes256_decrypt, aes256_encrypt, aes_nonce};
-    let key = argon2_derive_aes_256_key_with_salt(crate::test_util::random_password().into_bytes(), argon2_generate_salt()).unwrap();
-    let nonce = aes_nonce();
+    let key = argon2_derive_aes_256_key_with_salt(&crate::test_util::random_password().into_bytes(), &argon2_generate_salt().to_vec()).unwrap().to_vec();
+    let nonce = aes_nonce().to_vec();
     let plaintext = b"WelcomeHome".to_vec();
-    let ciphertext = aes256_encrypt(key.clone(), nonce.clone(), plaintext.clone()).unwrap();
-    let decrypted_plaintext = aes256_decrypt(key, nonce, ciphertext).unwrap();
+    let ciphertext = aes256_encrypt(&key, &nonce, &plaintext).unwrap().to_vec();
+    let decrypted_plaintext = aes256_decrypt(&key, &nonce, &ciphertext).unwrap().to_vec();
     assert_eq!(decrypted_plaintext, plaintext)
 }
 

@@ -39,8 +39,8 @@ export class HkdfWrapper {
      * @param ikm The input keying material
      * @returns The 32-byte pseudorandom key
      */
-    public hkdfSha256Extract(salt: Array<number> | null | undefined, ikm: Array<number>): Array<number> {
-        return hkdfSha256Extract(salt ?? [], ikm);
+    public hkdfSha256Extract(salt: Uint8Array | null | undefined, ikm: Uint8Array): Buffer {
+        return hkdfSha256Extract(salt ?? new Uint8Array(0), ikm);
     }
 
     /**
@@ -50,8 +50,8 @@ export class HkdfWrapper {
      * @param length Output length in bytes, 1 to 8160
      * @returns `length` bytes of output keying material
      */
-    public hkdfSha256Expand(prk: Array<number>, info: Array<number> | null | undefined, length: number): Array<number> {
-        return hkdfSha256Expand(prk, info ?? [], checkLength(length));
+    public hkdfSha256Expand(prk: Uint8Array, info: Uint8Array | null | undefined, length: number): Buffer {
+        return hkdfSha256Expand(prk, info ?? new Uint8Array(0), checkLength(length));
     }
 
     /**
@@ -63,12 +63,12 @@ export class HkdfWrapper {
      * @returns `length` bytes of output keying material
      */
     public hkdfSha256Derive(
-        salt: Array<number> | null | undefined,
-        ikm: Array<number>,
-        info: Array<number> | null | undefined,
+        salt: Uint8Array | null | undefined,
+        ikm: Uint8Array,
+        info: Uint8Array | null | undefined,
         length: number,
-    ): Array<number> {
-        return hkdfSha256Derive(salt ?? [], ikm, info ?? [], checkLength(length));
+    ): Buffer {
+        return hkdfSha256Derive(salt ?? new Uint8Array(0), ikm, info ?? new Uint8Array(0), checkLength(length));
     }
 
     /**
@@ -77,8 +77,8 @@ export class HkdfWrapper {
      * @param ikm The input keying material
      * @returns The 64-byte pseudorandom key
      */
-    public hkdfSha512Extract(salt: Array<number> | null | undefined, ikm: Array<number>): Array<number> {
-        return hkdfSha512Extract(salt ?? [], ikm);
+    public hkdfSha512Extract(salt: Uint8Array | null | undefined, ikm: Uint8Array): Buffer {
+        return hkdfSha512Extract(salt ?? new Uint8Array(0), ikm);
     }
 
     /**
@@ -88,8 +88,8 @@ export class HkdfWrapper {
      * @param length Output length in bytes, 1 to 16320
      * @returns `length` bytes of output keying material
      */
-    public hkdfSha512Expand(prk: Array<number>, info: Array<number> | null | undefined, length: number): Array<number> {
-        return hkdfSha512Expand(prk, info ?? [], checkLength(length));
+    public hkdfSha512Expand(prk: Uint8Array, info: Uint8Array | null | undefined, length: number): Buffer {
+        return hkdfSha512Expand(prk, info ?? new Uint8Array(0), checkLength(length));
     }
 
     /**
@@ -101,11 +101,11 @@ export class HkdfWrapper {
      * @returns `length` bytes of output keying material
      */
     public hkdfSha512Derive(
-        salt: Array<number> | null | undefined,
-        ikm: Array<number>,
-        info: Array<number> | null | undefined,
+        salt: Uint8Array | null | undefined,
+        ikm: Uint8Array,
+        info: Uint8Array | null | undefined,
         length: number,
-    ): Array<number> {
-        return hkdfSha512Derive(salt ?? [], ikm, info ?? [], checkLength(length));
+    ): Buffer {
+        return hkdfSha512Derive(salt ?? new Uint8Array(0), ikm, info ?? new Uint8Array(0), checkLength(length));
     }
 }

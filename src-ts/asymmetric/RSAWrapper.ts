@@ -26,10 +26,10 @@ export class RSAWrapper {
    * Throws for keys under 2048 bits and for private keys whose two primes differ greatly in size.
    * @param privateKey PKCS#8 PEM private key, as returned by getKeyPair.
    * @param message The message to sign.
-   * @returns Array<number>
+   * @returns Buffer
    */
   
-  public sign(privateKey: string, message: Array<number>): Array<number> {
+  public sign(privateKey: string, message: Uint8Array): Buffer {
     if (!privateKey) {
       throw new Error("You must provide a private key to sign with RSA");
     }
@@ -50,7 +50,7 @@ export class RSAWrapper {
    * @returns boolean
    */
   
-  public verify(publicKey: string, message: Array<number>, signature: Array<number>): boolean {
+  public verify(publicKey: string, message: Uint8Array, signature: Uint8Array): boolean {
     if (!publicKey) {
       throw new Error("You must provide a public key to verify with RSA");
     }
@@ -72,10 +72,10 @@ export class RSAWrapper {
    * Throws for keys under 2048 bits and for private keys whose two primes differ greatly in size.
    * @param privateKey PKCS#8 PEM private key, as returned by getKeyPair.
    * @param message The message to sign.
-   * @returns Array<number>
+   * @returns Buffer
    */
 
-  public signPss(privateKey: string, message: Array<number>): Array<number> {
+  public signPss(privateKey: string, message: Uint8Array): Buffer {
     if (!privateKey) {
       throw new Error("You must provide a private key to sign with RSA");
     }
@@ -97,7 +97,7 @@ export class RSAWrapper {
    * @returns boolean
    */
 
-  public verifyPss(publicKey: string, message: Array<number>, signature: Array<number>): boolean {
+  public verifyPss(publicKey: string, message: Uint8Array, signature: Uint8Array): boolean {
     if (!publicKey) {
       throw new Error("You must provide a public key to verify with RSA");
     }

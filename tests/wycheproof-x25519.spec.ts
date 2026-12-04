@@ -46,7 +46,7 @@ test.describe("Wycheproof X25519 vectors", () => {
 
         // Other "acceptable" vectors (twist points, non-canonical public keys)
         // may go either way, but a returned secret must still be correct.
-        let shared: Array<number> | undefined;
+        let shared: Uint8Array | undefined;
         try {
           shared = x25519.generateSharedSecret(secretKey, publicKey);
         } catch {

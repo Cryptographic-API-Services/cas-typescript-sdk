@@ -20,10 +20,10 @@ export class X25519Wrapper {
      * which would force an all-zero shared secret an attacker knows.
      * @param secretKey 
      * @param publicKey 
-     * @returns Array<number>
+     * @returns Buffer
      */
     
-    public generateSharedSecret(secretKey: Array<number>, publicKey: Array<number>): Array<number> {
+    public generateSharedSecret(secretKey: Uint8Array, publicKey: Uint8Array): Buffer {
         return x25519DiffieHellman(secretKey, publicKey);
     }
 }

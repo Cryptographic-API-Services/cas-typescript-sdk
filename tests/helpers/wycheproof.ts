@@ -26,8 +26,8 @@ export type AeadTestGroup = {
 };
 
 export type AeadWithAad = {
-  encrypt: (key: number[], nonce: number[], plaintext: number[], aad: number[]) => number[];
-  decrypt: (key: number[], nonce: number[], ciphertext: number[], aad: number[]) => number[];
+  encrypt: (key: Uint8Array, nonce: Uint8Array, plaintext: Uint8Array, aad: Uint8Array) => Uint8Array;
+  decrypt: (key: Uint8Array, nonce: Uint8Array, ciphertext: Uint8Array, aad: Uint8Array) => Uint8Array;
 };
 
 // A valid vector must encrypt to ct || tag and decrypt back to msg, an invalid
@@ -38,7 +38,7 @@ export function checkAeadVector(cipher: AeadWithAad, vector: AeadTest): void {
   const iv = hexToBytes(vector.iv);
   const aad = hexToBytes(vector.aad);
   const msg = hexToBytes(vector.msg);
-  const ctWithTag = [...hexToBytes(vector.ct), ...hexToBytes(vector.tag)];
+  const ctWithTag = Buffer.concat([hexToBytes(vector.ct), hexToBytes(vector.tag)]);
 
   if (vector.result === "valid") {
     expect(
@@ -185,14 +185,10 @@ export function loadWycheproof<TGroup>(fileName: string): WycheproofFile<TGroup>
   return JSON.parse(fs.readFileSync(filePath, "utf8"));
 }
 
-export function hexToBytes(hex: string): number[] {
-  if (!hex) {
-    return [];
-  }
-
-  return Array.from(Buffer.from(hex, "hex"));
+export function hexToBytes(hex: string): Buffer {
+  return Buffer.from(hex ?? "", "hex");
 }
 
-export function bytesToHex(bytes: number[]): string {
+export function bytesToHex(bytes: Uint8Array): string {
   return Buffer.from(bytes).toString("hex");
 }

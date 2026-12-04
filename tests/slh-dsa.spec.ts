@@ -9,7 +9,7 @@ test.describe("SLH-DSA Tests", () => {
     expect(keyPair.verificationKey.length).toBe(32);
 
     const encoder = new TextEncoder();
-    const message = Array.from(encoder.encode("ThisIsMyMessageToSign"));
+    const message = encoder.encode("ThisIsMyMessageToSign");
     const signature = slhDsa.sign(message, keyPair.signingKey);
     const verified = slhDsa.verify(message, signature, keyPair.verificationKey);
     expect(verified).toBe(true);
@@ -19,9 +19,9 @@ test.describe("SLH-DSA Tests", () => {
     const slhDsa = new SlhDsaWrapper();
     const keyPair = slhDsa.generateKeyPair();
     const encoder = new TextEncoder();
-    const message = Array.from(encoder.encode("ThisIsMyMessageToSign"));
+    const message = encoder.encode("ThisIsMyMessageToSign");
     const signature = slhDsa.sign(message, keyPair.signingKey);
-    const tampered = Array.from(encoder.encode("ThisIsMyMessageToSign2"));
+    const tampered = encoder.encode("ThisIsMyMessageToSign2");
     const verified = slhDsa.verify(tampered, signature, keyPair.verificationKey);
     expect(verified).toBe(false);
   });
@@ -30,7 +30,7 @@ test.describe("SLH-DSA Tests", () => {
     const slhDsa = new SlhDsaWrapper();
     const signer = slhDsa.generateKeyPair();
     const other = slhDsa.generateKeyPair();
-    const message = Array.from(new TextEncoder().encode("ThisIsMyMessageToSign"));
+    const message = new TextEncoder().encode("ThisIsMyMessageToSign");
     const signature = slhDsa.sign(message, signer.signingKey);
     expect(slhDsa.verify(message, signature, other.verificationKey)).toBe(false);
   });
@@ -38,9 +38,9 @@ test.describe("SLH-DSA Tests", () => {
   test("verify fails for a tampered signature", () => {
     const slhDsa = new SlhDsaWrapper();
     const keyPair = slhDsa.generateKeyPair();
-    const message = Array.from(new TextEncoder().encode("ThisIsMyMessageToSign"));
+    const message = new TextEncoder().encode("ThisIsMyMessageToSign");
     const signature = slhDsa.sign(message, keyPair.signingKey);
-    const tampered = [...signature];
+    const tampered = Buffer.from(signature);
     tampered[tampered.length - 1] ^= 0xff;
     expect(slhDsa.verify(message, tampered, keyPair.verificationKey)).toBe(false);
   });
@@ -48,17 +48,17 @@ test.describe("SLH-DSA Tests", () => {
   test("wrong-length signature throws", () => {
     const slhDsa = new SlhDsaWrapper();
     const keyPair = slhDsa.generateKeyPair();
-    const message = Array.from(new TextEncoder().encode("ThisIsMyMessageToSign"));
-    expect(() => slhDsa.verify(message, [1, 2, 3], keyPair.verificationKey)).toThrow();
+    const message = new TextEncoder().encode("ThisIsMyMessageToSign");
+    expect(() => slhDsa.verify(message, Uint8Array.of(1, 2, 3), keyPair.verificationKey)).toThrow();
   });
 
   test("wrong-length keys throw", () => {
     const slhDsa = new SlhDsaWrapper();
     const keyPair = slhDsa.generateKeyPair();
     const encoder = new TextEncoder();
-    const message = Array.from(encoder.encode("ThisIsMyMessageToSign"));
-    expect(() => slhDsa.sign(message, [1, 2, 3])).toThrow();
+    const message = encoder.encode("ThisIsMyMessageToSign");
+    expect(() => slhDsa.sign(message, Uint8Array.of(1, 2, 3))).toThrow();
     const signature = slhDsa.sign(message, keyPair.signingKey);
-    expect(() => slhDsa.verify(message, signature, [1, 2, 3])).toThrow();
+    expect(() => slhDsa.verify(message, signature, Uint8Array.of(1, 2, 3))).toThrow();
   });
 });

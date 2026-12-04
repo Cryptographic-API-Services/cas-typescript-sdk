@@ -13,7 +13,7 @@ export class ZTSDWrapper {
      * @param level 
      * @returns 
      */
-    public compress(data: Array<number>, level: number): Array<number> {
+    public compress(data: Uint8Array, level: number): Buffer {
         if (data == null || data?.length === 0) {
             throw new Error("Data to compress cannot be null or empty.");
         }
@@ -38,7 +38,7 @@ export class ZTSDWrapper {
      * @param maxOutputSize maximum decompressed size in bytes, a positive integer. Defaults to 64 MiB.
      * @returns 
      */
-    public decompress(data: Array<number>, maxOutputSize?: number): Array<number> {
+    public decompress(data: Uint8Array, maxOutputSize?: number): Buffer {
         if (data == null || data?.length === 0) {
             throw new Error("Data to decompress cannot be null or empty.");
         }

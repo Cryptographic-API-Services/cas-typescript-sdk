@@ -290,74 +290,74 @@ test.describe("Argon2 Tests", () => {
 
   test("generate salt", () => {
     const hasher: Argon2Wrapper = new Argon2Wrapper();
-    const salt: number[] = hasher.generateSalt();
+    const salt: Uint8Array = hasher.generateSalt();
     expect(salt.length).toBe(16);
     expect(hasher.generateSalt()).not.toEqual(salt);
   });
 
   for (const [bits, keyLength] of [[128, 16], [256, 32]] as const) {
-    const derive = (hasher: Argon2Wrapper, password: number[], salt: number[]): number[] =>
+    const derive = (hasher: Argon2Wrapper, password: Uint8Array, salt: Uint8Array): Uint8Array =>
       bits === 128 ? hasher.deriveAes128KeyWithSalt(password, salt) : hasher.deriveAes256KeyWithSalt(password, salt);
 
     test(`derive aes ${bits} key with salt: same password and salt give the same key`, () => {
       const hasher: Argon2Wrapper = new Argon2Wrapper();
-      const password: number[] = Array.from(new TextEncoder().encode("Argon2Rocks"));
-      const salt: number[] = hasher.generateSalt();
-      const key: number[] = derive(hasher, password, salt);
+      const password: Uint8Array = new TextEncoder().encode("Argon2Rocks");
+      const salt: Uint8Array = hasher.generateSalt();
+      const key: Uint8Array = derive(hasher, password, salt);
       expect(key.length).toBe(keyLength);
-      expect(derive(hasher, password, [...salt])).toEqual(key);
+      expect(derive(hasher, password, Buffer.from(salt))).toEqual(key);
     });
 
     test(`derive aes ${bits} key with salt: a different salt gives a different key`, () => {
       const hasher: Argon2Wrapper = new Argon2Wrapper();
-      const password: number[] = Array.from(new TextEncoder().encode("Argon2Rocks"));
-      const key: number[] = derive(hasher, password, hasher.generateSalt());
+      const password: Uint8Array = new TextEncoder().encode("Argon2Rocks");
+      const key: Uint8Array = derive(hasher, password, hasher.generateSalt());
       expect(derive(hasher, password, hasher.generateSalt())).not.toEqual(key);
     });
 
     test(`derive aes ${bits} key with salt: a 15 byte salt throws CAS_INVALID_PARAMETERS`, () => {
       const hasher: Argon2Wrapper = new Argon2Wrapper();
-      const password: number[] = Array.from(new TextEncoder().encode("Argon2Rocks"));
+      const password: Uint8Array = new TextEncoder().encode("Argon2Rocks");
       let caught: unknown;
       try {
-        derive(hasher, password, new Array(15).fill(0));
+        derive(hasher, password, Buffer.alloc(15, 0));
       } catch (err) {
         caught = err;
       }
       expect(isCasError(caught, CasErrorCode.InvalidParameters)).toBe(true);
-      expect(derive(hasher, password, new Array(16).fill(0)).length).toBe(keyLength);
+      expect(derive(hasher, password, Buffer.alloc(16, 0)).length).toBe(keyLength);
     });
   }
 
   test("derive aes 128 key", () => {
     const hasher: Argon2Wrapper = new Argon2Wrapper();
-    const password: number[] = Array.from(new TextEncoder().encode("Argon2Rocks"));
-    const key: number[] = hasher.deriveAes128Key(password);
+    const password: Uint8Array = new TextEncoder().encode("Argon2Rocks");
+    const key: Uint8Array = hasher.deriveAes128Key(password);
     expect(key.length).toBe(16);
     // A random salt is generated per call, so the same password must not repeat a key.
-    const secondKey: number[] = hasher.deriveAes128Key(password);
+    const secondKey: Uint8Array = hasher.deriveAes128Key(password);
     expect(secondKey).not.toEqual(key);
   });
 
   test("derive aes 256 key", () => {
     const hasher: Argon2Wrapper = new Argon2Wrapper();
-    const password: number[] = Array.from(new TextEncoder().encode("Argon2Rocks"));
-    const key: number[] = hasher.deriveAes256Key(password);
+    const password: Uint8Array = new TextEncoder().encode("Argon2Rocks");
+    const key: Uint8Array = hasher.deriveAes256Key(password);
     expect(key.length).toBe(32);
-    const secondKey: number[] = hasher.deriveAes256Key(password);
+    const secondKey: Uint8Array = hasher.deriveAes256Key(password);
     expect(secondKey).not.toEqual(key);
   });
 
   test("derive aes 256 key with salt encrypt and decrypt round trip", () => {
     const hasher: Argon2Wrapper = new Argon2Wrapper();
     const aes: AESWrapper = new AESWrapper();
-    const password: number[] = Array.from(new TextEncoder().encode("Argon2Rocks"));
-    const salt: number[] = hasher.generateSalt();
-    const nonce: number[] = aes.generateAESNonce();
-    const plaintext: number[] = Array.from(new TextEncoder().encode("WelcomeHome"));
-    const ciphertext: number[] = aes.aes256Encrypt(hasher.deriveAes256KeyWithSalt(password, salt), nonce, plaintext);
+    const password: Uint8Array = new TextEncoder().encode("Argon2Rocks");
+    const salt: Uint8Array = hasher.generateSalt();
+    const nonce: Uint8Array = aes.generateAESNonce();
+    const plaintext: Uint8Array = new TextEncoder().encode("WelcomeHome");
+    const ciphertext: Uint8Array = aes.aes256Encrypt(hasher.deriveAes256KeyWithSalt(password, salt), nonce, plaintext);
     // Re-derive the key from the stored salt to decrypt.
-    const decrypted: number[] = aes.aes256Decrypt(hasher.deriveAes256KeyWithSalt(password, salt), nonce, ciphertext);
+    const decrypted: Uint8Array = aes.aes256Decrypt(hasher.deriveAes256KeyWithSalt(password, salt), nonce, ciphertext);
     expect(decrypted).toEqual(plaintext);
   });
 });

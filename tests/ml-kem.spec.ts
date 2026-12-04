@@ -25,7 +25,7 @@ test.describe("ML-KEM-1024 Tests", () => {
 
     // ML-KEM uses implicit rejection: a tampered ciphertext decapsulates
     // without error but produces an unrelated shared secret.
-    const tampered = [...encap.ciphertext];
+    const tampered = Buffer.from(encap.ciphertext);
     tampered[0] ^= 0xff;
     const sharedSecret = mlKem.decapsulate(keyPair.secretKey, tampered);
     expect(areEqual(sharedSecret, encap.sharedSecret)).toBe(false);
@@ -58,7 +58,7 @@ test.describe("ML-KEM-1024 Tests", () => {
     const recipientKey = aes.aes256KeyFromBytes(mlKem.decapsulate(keyPair.secretKey, encap.ciphertext));
 
     const nonce = aes.generateAESNonce();
-    const plaintext = Array.from(new TextEncoder().encode("WelcomeHome"));
+    const plaintext = new TextEncoder().encode("WelcomeHome");
     const ciphertext = aes.aes256Encrypt(senderKey, nonce, plaintext);
     expect(areEqual(aes.aes256Decrypt(recipientKey, nonce, ciphertext), plaintext)).toBe(true);
   });
@@ -66,8 +66,8 @@ test.describe("ML-KEM-1024 Tests", () => {
   test("wrong-length inputs throw", () => {
     const mlKem = new MlKem1024Wrapper();
     const keyPair = mlKem.generateKeyPair();
-    expect(() => mlKem.encapsulate([1, 2, 3])).toThrow();
-    expect(() => mlKem.decapsulate(keyPair.secretKey, [1, 2, 3])).toThrow();
-    expect(() => mlKem.decapsulate([1, 2, 3], new Array(1568).fill(0))).toThrow();
+    expect(() => mlKem.encapsulate(Uint8Array.of(1, 2, 3))).toThrow();
+    expect(() => mlKem.decapsulate(keyPair.secretKey, Uint8Array.of(1, 2, 3))).toThrow();
+    expect(() => mlKem.decapsulate(Uint8Array.of(1, 2, 3), Buffer.alloc(1568, 0))).toThrow();
   });
 });
