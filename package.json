@@ -39,7 +39,8 @@
     "index.js",
     "index.d.ts",
     "*.node",
-    "README.md"
+    "README.md",
+    "SECURITY-ALERT.md"
   ],
   "publishConfig": {
     "access": "public",
