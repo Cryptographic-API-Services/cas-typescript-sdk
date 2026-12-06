@@ -112,3 +112,7 @@ The PR that brings an epic branch into `main` must be merged with a **merge comm
 Epic workflow: each sub-issue is one PR into the epic branch (for example `epic/cas-lib-0.7`), squash-merged with a Conventional Commits title. Sub-PRs say `Part of #N`, because closing keywords only fire on PRs into the default branch; the epic → `main` PR lists the `Closes #…` lines. Keep the epic branch current by merging `main` into it, not rebasing, because other PRs are based on it.
 
 A release PR opened with the default `GITHUB_TOKEN` doesn't trigger the PR workflows, so the job uses the `RELEASE_PLEASE_TOKEN` secret (GitHub App or fine-grained PAT with Contents and Pull requests read/write) when it is set.
+
+## Security alert (post-quantum migration)
+
+[`SECURITY-ALERT.md`](SECURITY-ALERT.md) tracks the post-quantum (PQC) migration and supply-chain status for all four CAS repositories. Read it before changing cryptographic algorithms, dependencies or publish workflows. When you change anything it describes, update it in the same PR, following the maintenance notes at the top of the file, and make the same change in the other three repositories (cas-lib, cas-core-lib, cas-typescript-sdk, cas-dotnet-sdk).
