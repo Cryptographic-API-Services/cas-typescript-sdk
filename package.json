@@ -47,11 +47,11 @@
     "registry": "https://registry.npmjs.org/"
   },
   "devDependencies": {
-    "@napi-rs/cli": "3.10.12",
+    "@napi-rs/cli": "3.11.1",
     "@playwright/test": "1.65.1",
-    "@types/node": "26.6.6",
+    "@types/node": "26.6.11",
     "rimraf": "6.1.4",
-    "tinybench": "6.2.4",
+    "tinybench": "6.2.5",
     "typescript": "7.0.2"
   }
 }
