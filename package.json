@@ -48,7 +48,7 @@
   },
   "devDependencies": {
     "@napi-rs/cli": "3.11.1",
-    "@playwright/test": "1.65.1",
+    "@playwright/test": "1.65.2",
     "@types/node": "26.6.11",
     "rimraf": "6.1.4",
     "tinybench": "6.2.5",
