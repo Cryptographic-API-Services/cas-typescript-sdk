@@ -188,9 +188,9 @@ checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
 
 [[package]]
 name = "cas-lib"
-version = "0.7.3"
+version = "0.7.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f0ce311c56b39873545ac57ec2a13695a765f26316b6e2d15230cbf151eef52e"
+checksum = "e80bffbcf8a2f7fdbdc251e023afc15df0069e320c982a59ab096e1ef28a4d4a"
 dependencies = [
  "aes",
  "aes-gcm",
