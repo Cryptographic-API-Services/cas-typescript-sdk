@@ -42,6 +42,7 @@ impl From<&CasError> for ErrorCode {
             CasError::PasswordHashingFailed => "CAS_PASSWORD_HASHING_FAILED",
             CasError::CompressionFailed => "CAS_COMPRESSION_FAILED",
             CasError::DecompressionLimitExceeded => "CAS_DECOMPRESSION_LIMIT_EXCEEDED",
+            CasError::RngFailed => "CAS_RNG_FAILED",
         })
     }
 }
@@ -79,7 +80,7 @@ mod error_code_tests {
     /// Every `CasError` variant, in `error_code()` order. The exhaustive `match`
     /// in `From<&CasError> for ErrorCode` fails to compile on a new variant; this
     /// list is checked against the dense 1..=N numeric codes so it can't fall behind.
-    const ALL_VARIANTS: [CasError; 13] = [
+    const ALL_VARIANTS: [CasError; 14] = [
         CasError::InvalidKey,
         CasError::InvalidNonce,
         CasError::InvalidSignature,
@@ -93,6 +94,7 @@ mod error_code_tests {
         CasError::PasswordHashingFailed,
         CasError::CompressionFailed,
         CasError::DecompressionLimitExceeded,
+        CasError::RngFailed,
     ];
 
     #[test]

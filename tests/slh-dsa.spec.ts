@@ -1,4 +1,6 @@
 import { expect, test } from "@playwright/test";
+import { readFileSync } from "fs";
+import { join } from "path";
 import { SlhDsaWrapper } from "../src-ts/pqc/slh-dsa-wrapper";
 
 test.describe("SLH-DSA Tests", () => {
@@ -60,5 +62,16 @@ test.describe("SLH-DSA Tests", () => {
     expect(() => slhDsa.sign(message, Uint8Array.of(1, 2, 3))).toThrow();
     const signature = slhDsa.sign(message, keyPair.signingKey);
     expect(() => slhDsa.verify(message, signature, Uint8Array.of(1, 2, 3))).toThrow();
+  });
+
+  test("key pair and signature from release 3.0.1 still work", () => {
+    const stored = JSON.parse(readFileSync(join(__dirname, "data", "slh-dsa", "release-3.0.1.json"), "utf8"));
+    const message = Buffer.from(stored.message, "base64");
+    const signingKey = Buffer.from(stored.signingKey, "base64");
+    const verificationKey = Buffer.from(stored.verificationKey, "base64");
+    const slhDsa = new SlhDsaWrapper();
+
+    expect(slhDsa.verify(message, Buffer.from(stored.signature, "base64"), verificationKey)).toBe(true);
+    expect(slhDsa.verify(message, slhDsa.sign(message, signingKey), verificationKey)).toBe(true);
   });
 });

@@ -1,5 +1,5 @@
 use cas_lib::pqc::cas_pqc::SlhDsaKeyPair;
-use cas_lib::pqc::slh_dsa::{generate_signing_and_verification_key, sign_message, verify_signature};
+use cas_lib::pqc::cas_slh_dsa::{CASSlhDsa, CASSlhDsaShake128f};
 use napi::bindgen_prelude::Buffer;
 use napi_derive::napi;
 
@@ -20,17 +20,17 @@ impl From<SlhDsaKeyPair> for CASSlhDsaKeyPairResult {
 
 #[napi]
 pub fn slh_dsa_generate_key_pair() -> CASSlhDsaKeyPairResult {
-    return generate_signing_and_verification_key().into();
+    return CASSlhDsaShake128f::generate_signing_and_verification_key().into();
 }
 
 #[napi]
 pub fn slh_dsa_sign(message: &[u8], signing_key: &[u8]) -> crate::Result<Buffer> {
-    crate::map_cas_bytes(sign_message(message.to_vec(), signing_key.to_vec()))
+    crate::map_cas_bytes(CASSlhDsaShake128f::sign_message(message.to_vec(), signing_key.to_vec()))
 }
 
 #[napi]
 pub fn slh_dsa_verify(message: &[u8], signature: &[u8], verification_key: &[u8]) -> crate::Result<bool> {
-    crate::map_cas_err(verify_signature(message.to_vec(), signature.to_vec(), verification_key.to_vec()))
+    crate::map_cas_err(CASSlhDsaShake128f::verify_signature(message.to_vec(), signature.to_vec(), verification_key.to_vec()))
 }
 
 #[test]
