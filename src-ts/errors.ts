@@ -33,6 +33,8 @@ export enum CasErrorCode {
     CompressionFailed = "CAS_COMPRESSION_FAILED",
     /** Decompressed output would exceed the size limit (a possible decompression bomb). */
     DecompressionLimitExceeded = "CAS_DECOMPRESSION_LIMIT_EXCEEDED",
+    /** The operating system's random number generator failed. */
+    RngFailed = "CAS_RNG_FAILED",
 }
 
 /** An `Error` thrown by cas-lib, with its stable `code`. */
