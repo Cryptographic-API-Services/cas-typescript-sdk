@@ -1,5 +1,5 @@
 use cas_lib::pqc::cas_pqc::{MlKemEncapResult, MlKemKeyPair};
-use cas_lib::pqc::ml_kem::{ml_kem_1024_decapsulate, ml_kem_1024_encapsulate, ml_kem_1024_generate};
+use cas_lib::pqc::cas_ml_kem::{CASMlKem, CASMlKem1024};
 use napi::bindgen_prelude::Buffer;
 use napi_derive::napi;
 
@@ -35,17 +35,17 @@ impl From<MlKemEncapResult> for CASMlKemEncapResult {
 
 #[napi]
 pub fn ml_kem1024_generate_key_pair() -> CASMlKemKeyPairResult {
-    return ml_kem_1024_generate().into();
+    return CASMlKem1024::generate_key_pair().into();
 }
 
 #[napi]
 pub fn ml_kem1024_encapsulate(public_key: &[u8]) -> crate::Result<CASMlKemEncapResult> {
-    Ok(crate::map_cas_err(ml_kem_1024_encapsulate(public_key.to_vec()))?.into())
+    Ok(crate::map_cas_err(CASMlKem1024::encapsulate(public_key.to_vec()))?.into())
 }
 
 #[napi]
 pub fn ml_kem1024_decapsulate(secret_key: &[u8], ciphertext: &[u8]) -> crate::Result<Buffer> {
-    crate::map_cas_bytes(ml_kem_1024_decapsulate(secret_key.to_vec(), ciphertext.to_vec()))
+    crate::map_cas_bytes(CASMlKem1024::decapsulate(secret_key.to_vec(), ciphertext.to_vec()))
 }
 
 #[test]
